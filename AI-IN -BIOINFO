@@ -1,1 +1,1542 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="day" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Grand Oral Studio — Mathématiques, Informatique &amp; IA</title>
+  <meta name="description" content="Support interactif de Grand Oral Terminale (Maths / NSI) — DA Neo-Kyoto × Solarpunk avec 6 laboratoires numériques." />
 
+  <!-- Google Fonts : Instrument Serif, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* ===================================================================== */
+    /* 1. DESIGN SYSTEM — NEO-KYOTO × SOLARPUNK (JOUR & NUIT)                */
+    /* ===================================================================== */
+    :root, :root[data-theme="day"] {
+      --ease-zen: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg-base: #eef4ea;
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-strong: rgba(255, 255, 255, 0.96);
+      --glass-subtle: rgba(20, 122, 86, 0.06);
+      --glass-pill: rgba(20, 122, 86, 0.10);
+
+      --border: rgba(16, 110, 80, 0.16);
+      --border-strong: rgba(16, 110, 80, 0.32);
+      --border-hover: rgba(20, 138, 98, 0.54);
+
+      --text-primary: #10241c;
+      --text-secondary: #345447;
+      --text-muted: #587669;
+
+      --accent: #147a56;
+      --accent-soft: rgba(20, 122, 86, 0.11);
+      --accent-contrast: #ffffff;
+      --cyan: #0e8aa8;
+      --cyan-soft: rgba(14, 138, 168, 0.11);
+      --gold: #cf8a1d;
+      --gold-soft: rgba(207, 138, 29, 0.12);
+      --rose: #c83e2b;
+
+      --proof-bg: rgba(237, 245, 240, 0.86);
+      --proof-bg-s2: rgba(236, 248, 250, 0.88);
+      --lab-bg: rgba(244, 249, 245, 0.90);
+      --canvas-bg: #ffffff;
+      --code-bg: #0e1f18;
+      --code-text: #d7f5e9;
+      --shadow-card: 0 4px 12px rgba(16, 36, 28, 0.04), 0 18px 38px -22px rgba(16, 36, 28, 0.15);
+    }
+
+    :root[data-theme="night"] {
+      --bg-base: #05100d;
+      --glass-bg: rgba(10, 26, 21, 0.84);
+      --glass-strong: rgba(12, 31, 25, 0.96);
+      --glass-subtle: rgba(74, 222, 168, 0.08);
+      --glass-pill: rgba(74, 222, 168, 0.14);
+
+      --border: rgba(74, 222, 168, 0.18);
+      --border-strong: rgba(74, 222, 168, 0.36);
+      --border-hover: rgba(246, 201, 103, 0.56);
+
+      --text-primary: #ebf7f2;
+      --text-secondary: #a2c4b6;
+      --text-muted: #6e9283;
+
+      --accent: #4adea8;
+      --accent-soft: rgba(74, 222, 168, 0.14);
+      --accent-contrast: #05100d;
+      --cyan: #38d6f5;
+      --cyan-soft: rgba(56, 214, 245, 0.14);
+      --gold: #f6c967;
+      --gold-soft: rgba(246, 201, 103, 0.14);
+      --rose: #f06c5b;
+
+      --proof-bg: rgba(8, 24, 19, 0.92);
+      --proof-bg-s2: rgba(7, 25, 29, 0.92);
+      --lab-bg: rgba(7, 20, 16, 0.92);
+      --canvas-bg: #071410;
+      --code-bg: #040c0a;
+      --code-text: #c9f7e5;
+      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.38), 0 22px 46px -20px rgba(0, 0, 0, 0.78);
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      min-height: 100dvh;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.45s var(--ease-zen), color 0.45s var(--ease-zen);
+    }
+
+    ::selection { background-color: var(--accent); color: var(--accent-contrast); }
+
+    .t-primary   { color: var(--text-primary); }
+    .t-secondary { color: var(--text-secondary); }
+    .t-muted     { color: var(--text-muted); }
+
+    /* Cartes en verre Solarpunk */
+    .glass-card {
+      background-color: var(--glass-bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      border-radius: 22px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.28s ease, background-color 0.45s ease, transform 0.28s var(--ease-zen);
+    }
+    .glass-card:hover { border-color: var(--border-strong); }
+
+    /* Typographie calibrée pour la lecture orale (16.5px, interligne 1.8, 72ch) */
+    .oral-speech {
+      font-size: 16.5px;
+      line-height: 1.82;
+      max-width: 72ch;
+      color: var(--text-secondary);
+    }
+    .oral-speech strong { color: var(--text-primary); font-weight: 600; }
+
+    /* Mode Tableau Jury */
+    body.jury-board-mode .spoken-only { display: none !important; }
+    body.jury-board-mode .math-proof-box {
+      font-size: 1.08rem;
+      padding: 1.75rem 2rem;
+      border-color: var(--border-hover);
+      box-shadow: 0 16px 36px -14px rgba(20, 122, 86, 0.24);
+    }
+
+    /* Planche Démonstration Mathématique — Support Tableau */
+    .math-proof-box {
+      background-color: var(--proof-bg);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 1.35rem 1.65rem;
+      margin: 1.35rem 0;
+      max-width: 74ch;
+    }
+    .math-proof-box.s2-proof {
+      background-color: var(--proof-bg-s2);
+      border-left-color: var(--cyan);
+    }
+
+    /* Encadré Laboratoire Interactif */
+    .lab-card {
+      background-color: var(--lab-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.35rem;
+      margin-top: 1.5rem;
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.45rem 0;
+      margin: 0.7rem 0 !important;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      border-radius: 12px;
+      background-color: var(--canvas-bg);
+      border: 1px solid var(--border);
+    }
+
+    /* Sommaire actif */
+    .toc-item { color: var(--text-secondary); }
+    .toc-item:hover { background-color: var(--glass-subtle); color: var(--text-primary); }
+    .toc-item.active-toc {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .toc-item.active-toc-s2 {
+      background-color: var(--cyan-soft);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Onglets segmentés */
+    .tab-pill { color: var(--text-secondary); transition: all 0.22s var(--ease-zen); }
+    .tab-pill:hover { color: var(--text-primary); }
+    .tab-pill.is-active-s1 { background-color: var(--accent); color: var(--accent-contrast); }
+    .tab-pill.is-active-s2 { background-color: var(--cyan); color: #ffffff; }
+    .tab-pill.is-active-rm { background-color: var(--gold); color: #10241c; }
+
+    /* Boutons utilitaires */
+    .btn-subtle {
+      background-color: var(--glass-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+    .btn-subtle:hover { border-color: var(--border-hover); background-color: var(--glass-strong); }
+
+    .section-divider {
+      background: linear-gradient(90deg, var(--accent-soft) 0%, transparent 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+    }
+    .section-divider.is-s2 {
+      background: linear-gradient(90deg, var(--cyan-soft) 0%, transparent 100%);
+      border-left-color: var(--cyan);
+    }
+
+    input[type="range"] { accent-color: var(--accent); }
+    .range-s2 { accent-color: var(--cyan) !important; }
+
+    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .solar-ring { transform-box: fill-box; transform-origin: center; animation: slowSpin 48s linear infinite; }
+  </style>
+</head>
+<body class="relative">
+
+  <!-- ===================================================================== -->
+  <!-- FOND ATMOSPHÉRIQUE NEO-KYOTO × SOLARPUNK (DISCRET & LISIBLE)          -->
+  <!-- ===================================================================== -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+    <svg class="w-full h-full opacity-55" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="skyHalo" cx="50%" cy="14%" r="46%">
+          <stop offset="0%" style="stop-color: var(--gold);" stop-opacity="0.22" />
+          <stop offset="50%" style="stop-color: var(--accent);" stop-opacity="0.10" />
+          <stop offset="100%" style="stop-color: var(--bg-base);" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#skyHalo)" />
+      <circle class="solar-ring" cx="720" cy="170" r="150" fill="none" style="stroke: var(--gold);" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="8 10" />
+      <path d="M0 760 Q280 655 640 735 T1440 690 L1440 900 L0 900 Z" style="fill: var(--accent);" opacity="0.09" />
+      <path d="M0 820 Q420 755 860 810 T1440 780 L1440 900 L0 900 Z" style="fill: var(--cyan);" opacity="0.07" />
+    </svg>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="px-4 py-3 rounded-2xl shadow-xl text-xs font-mono flex items-center gap-2.5"
+         style="background-color: var(--glass-strong); color: var(--text-primary); border: 1px solid var(--border-hover);">
+      <span class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
+      <span id="toast-msg">Action effectuée</span>
+    </div>
+  </div>
+
+  <!-- Modale Plein Écran Tableau Jury -->
+  <div id="board-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-8 backdrop-blur-sm"
+       style="background-color: rgba(5, 16, 13, 0.72);" onclick="closeBoardModal(event)">
+    <div class="glass-card max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-10"
+         style="background-color: var(--glass-strong);" onclick="event.stopPropagation()">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b" style="border-color: var(--border);">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-wider rounded-full"
+                style="background-color: var(--gold-soft); color: var(--gold); border: 1px solid var(--border);">
+            Support Tableau Jury • Plein Écran
+          </span>
+          <h3 id="board-modal-title" class="font-serif text-2xl sm:text-3xl t-primary">Démonstration Mathématique</h3>
+        </div>
+        <button onclick="forceCloseBoardModal()" class="btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">
+          ✕ Fermer (Échap)
+        </button>
+      </div>
+      <div id="board-modal-content" class="text-lg leading-relaxed space-y-4 t-primary"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- EN-TÊTE ÉDITORIAL NEO-KYOTO × SOLARPUNK                               -->
+  <!-- ===================================================================== -->
+  <header class="pt-6 pb-4 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto glass-card p-5 sm:p-7">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full"
+                  style="background-color: var(--glass-pill); color: var(--accent); border: 1px solid var(--border);">
+              <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
+              Grand Oral • Terminale
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full t-muted" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+              Spécialités Maths / NSI
+            </span>
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.06] tracking-tight t-primary">
+            Mathématiques, Informatique &amp; Intelligence Artificielle
+          </h1>
+          <p class="text-xs sm:text-sm t-muted">
+            Discours calibrés sur 10 minutes, démonstrations rigoureuses du programme de Terminale et 6 laboratoires interactifs.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="theme-toggle-btn" onclick="toggleTheme()" class="btn-subtle inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono rounded-full cursor-pointer">
+            <span id="theme-icon">☀️</span>
+            <span id="theme-label">Jour</span>
+          </button>
+          <button onclick="downloadSourceHTML()" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full transition hover:opacity-90 cursor-pointer"
+                  style="background-color: var(--accent); color: var(--accent-contrast);">
+            <span>↓ Télécharger index.html</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sélecteur d'Onglets -->
+      <div class="mt-5 pt-4 border-t" style="border-color: var(--border);">
+        <div class="inline-flex flex-wrap p-1 rounded-2xl gap-1 w-full sm:w-auto" style="background-color: var(--glass-subtle); border: 1px solid var(--border);" role="tablist">
+          <button id="tab-sujet1" onclick="switchTab('sujet1')" class="tab-pill is-active-s1 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl cursor-pointer">
+            01 • Médicament &amp; Informatique (10 min)
+          </button>
+          <button id="tab-sujet2" onclick="switchTab('sujet2')" class="tab-pill px-4 py-2 text-xs sm:text-sm font-medium rounded-xl cursor-pointer">
+            02 • Structure de l'IA (10 min)
+          </button>
+          <button id="tab-readme" onclick="switchTab('readme')" class="tab-pill px-4 py-2 text-xs sm:text-sm font-medium rounded-xl cursor-pointer">
+            03 • Fiche Jury &amp; GitHub
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- BARRE DE RÉPÉTITION FLOTTANTE (CHRONO + TABLEAU JURY + TTS)           -->
+  <!-- ===================================================================== -->
+  <div class="sticky top-2 z-40 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto glass-card rounded-2xl px-4 py-2.5" style="background-color: var(--glass-strong);">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+
+        <!-- Chronomètre 10:00 + Barre segmentée -->
+        <div class="flex items-center gap-3 flex-wrap">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl font-mono text-xs" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <span class="uppercase text-[10px] t-muted">Chrono</span>
+            <span id="timer-display" class="font-bold t-primary tabular-nums">00:00</span>
+            <span class="t-muted">/ 10:00</span>
+            <button id="timer-toggle-btn" onclick="toggleTimer()" class="ml-1 px-2.5 py-0.5 text-[11px] font-semibold rounded-lg cursor-pointer"
+                    style="background-color: var(--accent); color: var(--accent-contrast);">
+              Démarrer
+            </button>
+            <button onclick="resetTimer()" class="px-1.5 py-0.5 text-xs t-muted hover:opacity-100 cursor-pointer" title="Réinitialiser">↺</button>
+          </div>
+
+          <div class="hidden xl:flex flex-col gap-1 w-64">
+            <div class="flex justify-between font-mono text-[10px] t-muted">
+              <span id="timer-milestone">Prêt pour l'exposé</span>
+              <span id="timer-pct">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full overflow-hidden flex gap-0.5 p-0.5 relative" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+              <div class="h-full rounded-l-xs opacity-25" style="width: 12.5%; background-color: var(--text-muted);"></div>
+              <div class="h-full opacity-25" style="width: 25%; background-color: var(--text-muted);"></div>
+              <div class="h-full opacity-25" style="width: 25%; background-color: var(--text-muted);"></div>
+              <div class="h-full opacity-25" style="width: 30%; background-color: var(--text-muted);"></div>
+              <div class="h-full rounded-r-xs opacity-25" style="width: 7.5%; background-color: var(--text-muted);"></div>
+              <div id="timer-progress-fill" class="absolute top-0 left-0 bottom-0 transition-all duration-300 rounded-full" style="width: 0%; background-color: var(--accent);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Outils : Mode Tableau Jury + Synthèse Vocale -->
+        <div class="flex items-center flex-wrap gap-2">
+          <button id="jury-mode-btn" onclick="toggleJuryBoardMode()" class="btn-subtle inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-xl cursor-pointer">
+            <span id="jury-mode-dot" class="w-2 h-2 rounded-full" style="background-color: var(--text-muted);"></span>
+            <span>Mode Tableau Jury</span>
+          </button>
+
+          <div id="tts-controls" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <button id="tts-play-btn" onclick="toggleSpeakActiveSubject()" class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded-lg cursor-pointer t-primary">
+              <span id="tts-play-icon">▶</span>
+              <span id="tts-play-label">Écouter</span>
+            </button>
+            <button id="tts-stop-btn" onclick="stopSpeech()" class="hidden px-2 py-0.5 text-xs rounded-lg cursor-pointer" style="color: var(--rose);" title="Arrêter">⏹</button>
+            <select id="tts-rate" onchange="updateSpeechRate()" class="text-xs font-mono bg-transparent t-muted focus:outline-none cursor-pointer px-1" title="Vitesse">
+              <option value="0.9">0.9x</option>
+              <option value="1.0" selected>1.0x</option>
+              <option value="1.15">1.15x</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEUR PRINCIPAL                                                   -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- =================================================================== -->
+    <!-- ONGLET 1 : SUJET 1 — RÉPONSE MÉDICAMENTEUSE & INFORMATIQUE          -->
+    <!-- =================================================================== -->
+    <section id="view-sujet1" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+      <!-- Sommaire Latéral -->
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 glass-card p-5">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b" style="border-color: var(--border);">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider t-muted">Sommaire Sujet 1</span>
+          <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent);">10 min</span>
+        </div>
+
+        <nav class="space-y-1 text-xs" id="toc-s1">
+          <a href="#s1-intro" data-target="s1-intro" class="toc-item block px-3 py-2 rounded-xl flex justify-between items-center transition">
+            <span>Introduction</span><span class="font-mono text-[10.5px] opacity-65">1m15</span>
+          </a>
+
+          <div class="pt-3 pb-1 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-wider flex justify-between" style="color: var(--accent);">
+            <span>I. Conception &amp; Tri</span><span>2m30</span>
+          </div>
+          <a href="#s1-1a" data-target="s1-1a" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
+            <span>A. Criblage virtuel</span><span class="font-mono text-[10.5px] opacity-65">1m00</span>
+          </a>
+          <a href="#s1-1b" data-target="s1-1b" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
+            <span>B. Produit scalaire (Démo)</span><span class="font-mono text-[10.5px] opacity-65">1m30</span>
+          </a>
+
+          <div class="pt-3 pb-1 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-wider flex justify-between" style="color: var(--accent);">
+            <span>II. Perceptron &amp; Python</span><span>2m30</span>
+          </div>
+          <a href="#s1-2a" data-target="s1-2a" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
+            <span>A. Algorithme Perceptron</span><span class="font-mono text-[10.5px] opacity-65">1m30</span>
+          </a>
+          <a href="#s1-2b" data-target="s1-2b" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
+            <span>B. Python &amp; Labo 1</span><span class="font-mono text-[10.5px] opacity-65">1m00</span>
+          </a>
+
+          <div class="pt-3 pb-1 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-wider flex justify-between" style="color: var(--accent);">
+            <span>III. Corps &amp; Posologie</span><span>3m00</span>
+          </div>
+          <a href="#s1-3a" data-target="s1-3a" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
+            <span>A. Pharmacocinétique &amp; Labo 2</span><span class="font-mono text-[10.5px] opacity-65">1m30</span>
+          </a>
+          <a href="#s1-3b" data-target="s1-3b" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
+            <span>B. Posologie Suites &amp; Labo 3</span><span class="font-mono text-[10.5px] opacity-65">1m30</span>
+          </a>
+
+          <a href="#s1-concl" data-target="s1-concl" class="toc-item block mt-3 pt-2.5 border-t px-3 py-2 rounded-xl flex justify-between items-center transition" style="border-color: var(--border);">
+            <span>Conclusion</span><span class="font-mono text-[10.5px] opacity-65">0m45</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Colonne Principale Sujet 1 -->
+      <div id="sujet1-body" class="lg:col-span-9 space-y-6">
+
+        <div class="glass-card p-6 sm:p-8" style="border-top: 3px solid var(--accent);">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-[11px]">
+            <span style="color: var(--accent);">SUJET 01 // MODÉLISATION BIOMÉDICALE &amp; ALGORITHMES</span>
+            <span class="px-2.5 py-0.5 rounded-full t-muted" style="background-color: var(--glass-subtle);">Durée calibrée : 10 min 00</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl t-primary leading-tight">
+            Le fonctionnement d'une réponse médicamenteuse grâce à l'informatique
+          </h2>
+        </div>
+
+        <!-- INTRODUCTION SUJET 1 -->
+        <article id="s1-intro" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--accent);">00:00 → 01:15 • 1 min 15</span>
+              <h3 class="font-serif text-2xl sm:text-3xl t-primary mt-0.5">Introduction : Accroche, problématique et plan</h3>
+            </div>
+            <button onclick="speakBlock('s1-intro-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+
+          <div id="s1-intro-speech" class="oral-speech space-y-4 spoken-only">
+            <p>« Bonjour à toutes et à tous. Aujourd'hui, mettre un nouveau médicament sur le marché relève presque de l'impossible : il faut en moyenne dix à quinze ans de recherche, plus d'un milliard d'euros d'investissement, et sur 10 000 molécules testées en laboratoire, une seule finira par soigner un patient. Face à ce mur financier et temporel, les laboratoires ne peuvent plus se contenter de tester les molécules à l'aveugle dans des tubes à essai.</p>
+            <p>C'est ici que les mathématiques et l'informatique entrent en jeu. Avant même la moindre expérience biologique, des algorithmes trient des millions de molécules virtuelles, prédisent leur comportement dans le sang et calculent la dose exacte à administrer.</p>
+            <div class="p-4 rounded-2xl" style="background-color: var(--accent-soft); border: 1px solid var(--border-strong); color: var(--text-primary);">
+              Dès lors, <strong>comment les outils mathématiques et algorithmiques permettent-ils de sélectionner une molécule efficace et d'adapter précisément son dosage à l'organisme humain ?</strong>
+            </div>
+            <p>Pour répondre à cette question, nous verrons dans un premier temps comment le tri géométrique permet d'isoler les meilleures molécules candidates. Dans un deuxième temps, nous étudierons la traduction algorithmique de ce tri grâce au Perceptron et au langage Python. Enfin, dans un troisième temps, nous analyserons comment les fonctions et les suites modélisent le devenir du médicament dans le corps. »</p>
+          </div>
+        </article>
+
+        <!-- EN-TÊTE PARTIE I -->
+        <div class="section-divider flex items-center justify-between px-5 py-3.5 rounded-2xl">
+          <h3 class="font-serif text-2xl t-primary">I. La conception du médicament et le tri géométrique</h3>
+          <span class="font-mono text-xs font-semibold" style="color: var(--accent);">2 min 30</span>
+        </div>
+
+        <!-- I.A -->
+        <article id="s1-1a" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--accent);">Sous-partie I.A • 1 min 00</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">A. Le criblage virtuel et la modélisation mathématique</h4>
+            </div>
+            <button onclick="speakBlock('s1-1a-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+          <div id="s1-1a-speech" class="oral-speech space-y-4 spoken-only">
+            <p>« Pour comprendre l'apport du numérique, il faut d'abord saisir la nature biologique du problème. Un médicament agit généralement comme une clé qui vient se fixer sur une serrure biologique : une protéine cible impliquée dans une maladie. Pour qu'une molécule soit active, elle doit posséder des caractéristiques physico-chimiques très précises : une certaine masse moléculaire, une solubilité adaptée ou encore une charge électrique compatible avec la cible.</p>
+            <p>Plutôt que de synthétiser des milliers de molécules en laboratoire, les chercheurs pratiquent le criblage virtuel. Mathématiquement, on traduit chaque molécule en un objet géométrique. Si l'on retient deux critères principaux — par exemple sa masse en abscisse et sa charge en ordonnée — chaque molécule devient un point $M(x_1 ; x_2)$ dans un plan muni d'un repère orthonormé. Les molécules déjà connues pour être actives forment un premier nuage de points, et les molécules inactives forment un second nuage. L'objectif est alors purement géométrique : tracer une frontière qui sépare ces deux groupes. »</p>
+          </div>
+        </article>
+
+        <!-- I.B -->
+        <article id="s1-1b" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--accent);">Sous-partie I.B • Démonstration • 1 min 30</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">B. La séparation par le produit scalaire</h4>
+            </div>
+            <button onclick="speakBlock('s1-1b-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+
+          <div id="s1-1b-speech" class="space-y-4">
+            <p class="oral-speech spoken-only">« Comment l'ordinateur sait-il de quel côté de la frontière se trouve une nouvelle molécule candidate ? Grâce au produit scalaire.</p>
+
+            <div id="proof-s1-1b" class="math-proof-box">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b" style="border-color: var(--border);">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Démonstration Mathématique — Support Tableau</span>
+                <button onclick="openBoardModal('Séparation géométrique par le produit scalaire', 'proof-s1-1b-body')" class="btn-subtle px-2.5 py-1 text-xs font-mono rounded-full cursor-pointer">⛶ Plein écran</button>
+              </div>
+              <div id="proof-s1-1b-body" class="space-y-3 text-[15.5px] leading-relaxed t-primary">
+                <p><strong>1. Équation de la droite frontière :</strong> On cherche une droite $\mathcal{D}$ d'équation cartésienne :</p>
+                $$ax_1 + bx_2 + c = 0$$
+                <p>D'après le cours de géométrie repérée, le vecteur $\vec{n}\begin{pmatrix} a \\ b \end{pmatrix}$ est un vecteur normal à cette droite, c'est-à-dire orthogonal à sa direction.</p>
+                <p><strong>2. Expression analytique avec un point $A \in \mathcal{D}$ :</strong> Soit $A(x_A ; y_A)$ un point fixé appartenant à la droite $\mathcal{D}$. Puisque $A$ est sur la droite, ses coordonnées vérifient $ax_A + by_A + c = 0$, soit $c = -ax_A - by_A$.</p>
+                <p><strong>3. Calcul du produit scalaire :</strong> Pour une molécule représentée par $M(x_1 ; x_2)$, le produit scalaire entre $\vec{n}$ et $\vec{AM}\begin{pmatrix} x_1 - x_A \\ x_2 - y_A \end{pmatrix}$ vaut :</p>
+                $$\vec{n} \cdot \vec{AM} = a(x_1 - x_A) + b(x_2 - y_A) = ax_1 + bx_2 - ax_A - by_A = ax_1 + bx_2 + c$$
+              </div>
+            </div>
+
+            <div class="oral-speech space-y-3 spoken-only">
+              <p>Ce résultat est fondamental : le signe du produit scalaire $\vec{n} \cdot \vec{AM}$ ne dépend pas du choix du point $A$, mais uniquement de la position de $M$ par rapport à la droite.</p>
+              <ul class="list-disc pl-6 space-y-1.5">
+                <li>Si $ax_1 + bx_2 + c > 0$, alors $\vec{n} \cdot \vec{AM} > 0$ : l'angle entre $\vec{n}$ et $\vec{AM}$ est aigu. On classe la molécule comme <strong>active</strong> et on la conserve.</li>
+                <li>Si $ax_1 + bx_2 + c < 0$, le produit scalaire est négatif : la molécule est jugée <strong>inactive</strong> et éliminée.</li>
+              </ul>
+              <p>C'est sur ce principe géométrique que reposent les algorithmes <strong>SVM</strong> (<em>Séparateurs à Vaste Marge</em>), qui cherchent la droite maximisant la distance entre les molécules actives et inactives. »</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- EN-TÊTE PARTIE II -->
+        <div class="section-divider flex items-center justify-between px-5 py-3.5 rounded-2xl">
+          <h3 class="font-serif text-2xl t-primary">II. La traduction algorithmique : le Perceptron et Python</h3>
+          <span class="font-mono text-xs font-semibold" style="color: var(--accent);">2 min 30</span>
+        </div>
+
+        <!-- II.A -->
+        <article id="s1-2a" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--accent);">Sous-partie II.A • Démonstration • 1 min 30</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">A. L'apprentissage automatique par le Perceptron</h4>
+            </div>
+            <button onclick="speakBlock('s1-2a-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+
+          <div id="s1-2a-speech" class="space-y-4">
+            <div class="oral-speech space-y-4 spoken-only">
+              <p>« Comment l'ordinateur détermine-t-il tout seul les bons coefficients $a$, $b$ et $c$ de cette droite ? C'est le principe de l'apprentissage supervisé, illustré par l'algorithme du <strong>Perceptron</strong>.</p>
+              <p>On renomme les coefficients : $a$ et $b$ deviennent les <strong>poids</strong> $w_1, w_2$, et $c$ devient le <strong>biais</strong> $b$. On définit la fonction de décision $f(x_1, x_2) = w_1 x_1 + w_2 x_2 + b$. Au départ, tout est initialisé à zéro. On présente des molécules déjà connues ($y_{\text{vrai}} = 1$ si active, $0$ sinon), on prédit $y_{\text{prédit}} = 1$ si $f > 0$ (sinon $0$), et on calcule l'erreur $e = y_{\text{vrai}} - y_{\text{prédit}}$.</p>
+            </div>
+
+            <div id="proof-s1-2a" class="math-proof-box">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b" style="border-color: var(--border);">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Démonstration Mathématique — Support Tableau</span>
+                <button onclick="openBoardModal('Règle de mise à jour du Perceptron', 'proof-s1-2a-body')" class="btn-subtle px-2.5 py-1 text-xs font-mono rounded-full cursor-pointer">⛶ Plein écran</button>
+              </div>
+              <div id="proof-s1-2a-body" class="space-y-3 text-[15.5px] leading-relaxed t-primary">
+                <p><strong>1. Règle d'actualisation :</strong> Avec un pas d'apprentissage $\eta > 0$ (par exemple $\eta = 0{,}1$) :</p>
+                $$w_1 \leftarrow w_1 + \eta \cdot e \cdot x_1 \quad ; \quad w_2 \leftarrow w_2 + \eta \cdot e \cdot x_2 \quad ; \quad b \leftarrow b + \eta \cdot e$$
+                <p><strong>2. Vérification algébrique du sens de correction :</strong> Après mise à jour, la nouvelle valeur pour ce même point devient :</p>
+                $$f_{\text{nouveau}}(x_1, x_2) = (w_1 + \eta e x_1)x_1 + (w_2 + \eta e x_2)x_2 + (b + \eta e) = f_{\text{ancien}}(x_1, x_2) + \eta e (x_1^2 + x_2^2 + 1)$$
+                <p><strong>3. Conclusion :</strong> Comme $\eta > 0$ et $x_1^2 + x_2^2 + 1 > 0$, la variation $\Delta f$ a exactement le signe de l'erreur $e$. La droite pivote automatiquement pour corriger son erreur.</p>
+              </div>
+            </div>
+            <p class="oral-speech spoken-only">»</p>
+          </div>
+        </article>
+
+        <!-- II.B + LABO 1 -->
+        <article id="s1-2b" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--accent);">Sous-partie II.B • 1 min 00</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">B. La traduction en langage Python</h4>
+            </div>
+            <button onclick="speakBlock('s1-2b-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+
+          <div id="s1-2b-speech" class="oral-speech space-y-4 spoken-only">
+            <p>« Sur le plan informatique, cette démonstration se traduit en une dizaine de lignes de Python. Une boucle externe répète l'entraînement sur 100 époques, et une boucle interne parcourt chaque molécule pour calculer <code>f</code>, prédire la classe, évaluer l'erreur <code>e</code> et actualiser <code>w1</code>, <code>w2</code> et <code>b</code>. En quelques millisecondes, le programme converge vers une droite séparatrice opérationnelle. »</p>
+          </div>
+
+          <!-- LABORATOIRE INTERACTIF 1 -->
+          <div class="lab-card">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-4 border-b" style="border-color: var(--border);">
+              <div>
+                <span class="px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider rounded-full" style="background-color: var(--accent); color: var(--accent-contrast);">Labo 01</span>
+                <h5 class="font-serif text-xl t-primary mt-1">Simulateur du Perceptron &amp; Produit Scalaire</h5>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="perceptronStep()" class="px-3 py-1.5 text-xs font-semibold rounded-full cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">1 époque</button>
+                <button onclick="perceptronTrain100()" class="px-3 py-1.5 text-xs font-semibold rounded-full cursor-pointer" style="background-color: var(--gold); color: #10241c;">100 époques</button>
+                <button onclick="perceptronReset()" class="btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">↺ Reset</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <div class="lg:col-span-7">
+                <canvas id="canvas-perceptron" height="310" class="cursor-crosshair"></canvas>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono t-muted mt-2">
+                  <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--accent);"></span> Actives ($y=1$)</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--rose);"></span> Inactives ($y=0$)</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--gold);"></span> $\vec{n}$</span>
+                  </div>
+                  <span>Cliquez pour tester $M(x_1, x_2)$</span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 space-y-3 text-xs">
+                <div class="p-3.5 rounded-2xl space-y-2.5" style="background-color: var(--glass-strong); border: 1px solid var(--border);">
+                  <div class="flex items-center justify-between font-mono font-semibold">
+                    <span>Paramètres en direct</span>
+                    <span id="perc-epoch" style="color: var(--accent);">Époque : 0</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 font-mono text-center">
+                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">w₁</div><div id="perc-w1" class="font-bold text-sm">0.00</div></div>
+                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">w₂</div><div id="perc-w2" class="font-bold text-sm">0.00</div></div>
+                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">b</div><div id="perc-b" class="font-bold text-sm">0.00</div></div>
+                  </div>
+                  <div id="perc-test-result" class="p-2.5 rounded-xl font-mono text-[11px]" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+                    Cliquez sur le repère pour tester une molécule.
+                  </div>
+                </div>
+
+                <div class="rounded-2xl p-3.5" style="background-color: var(--code-bg); color: var(--code-text); border: 1px solid var(--border);">
+                  <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
+                    <span class="font-mono text-[11px] opacity-65">perceptron.py</span>
+                    <button onclick="copyPythonCode()" class="px-2.5 py-0.5 text-[10.5px] font-mono rounded-full bg-white/10 hover:bg-white/20 cursor-pointer">Copier</button>
+                  </div>
+                  <pre id="python-snippet" class="font-mono text-[11px] leading-relaxed overflow-x-auto">w1, w2, b, eta = 0.0, 0.0, 0.0, 0.1
+for epoque in range(100):
+    for (x1, x2), y_vrai in donnees:
+        f = w1 * x1 + w2 * x2 + b
+        y_pred = 1 if f > 0 else 0
+        e = y_vrai - y_pred
+        w1 += eta * e * x1
+        w2 += eta * e * x2
+        b  += eta * e</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- EN-TÊTE PARTIE III -->
+        <div class="section-divider flex items-center justify-between px-5 py-3.5 rounded-2xl">
+          <h3 class="font-serif text-2xl t-primary">III. Le comportement dans le corps et l'adaptation au patient</h3>
+          <span class="font-mono text-xs font-semibold" style="color: var(--accent);">3 min 00</span>
+        </div>
+
+        <!-- III.A + LABO 2 -->
+        <article id="s1-3a" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--accent);">Sous-partie III.A • Démonstration • 1 min 30</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">A. La pharmacocinétique : exponentielle et logarithme</h4>
+            </div>
+            <button onclick="speakBlock('s1-3a-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+
+          <div id="s1-3a-speech" class="space-y-4">
+            <div class="oral-speech space-y-4 spoken-only">
+              <p>« Une fois la molécule sélectionnée, il faut modéliser son devenir dans le sang : c'est la <strong>pharmacocinétique</strong>. La vitesse d'élimination est proportionnelle à la concentration présente, ce qui donne l'équation différentielle $C'(t) = -k C(t)$, de solution $C(t) = C_0 e^{-kt}$ ($C_0 > 0, k > 0$).</p>
+            </div>
+
+            <div id="proof-s1-3a" class="math-proof-box">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b" style="border-color: var(--border);">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Démonstration Mathématique — Support Tableau</span>
+                <button onclick="openBoardModal('Linéarisation logarithmique & Demi-vie plasmatique', 'proof-s1-3a-body')" class="btn-subtle px-2.5 py-1 text-xs font-mono rounded-full cursor-pointer">⛶ Plein écran</button>
+              </div>
+              <div id="proof-s1-3a-body" class="space-y-3 text-[15.5px] leading-relaxed t-primary">
+                <p><strong>1. Linéarisation logarithmique :</strong> Comme $C(t) > 0$, on applique $\ln$ aux deux membres :</p>
+                $$\ln(C(t)) = \ln\left(C_0 e^{-kt}\right) = \ln(C_0) - kt$$
+                <p>On obtient une droite de pente $-k$, ce qui permet à l'ordinateur d'identifier $k$ par régression linéaire.</p>
+                <p><strong>2. Calcul de la demi-vie $t_{1/2}$ :</strong> Résolvons $C(t_{1/2}) = \frac{C_0}{2}$ :</p>
+                $$C_0 e^{-k t_{1/2}} = \frac{C_0}{2} \iff e^{-k t_{1/2}} = \frac{1}{2} \iff -k t_{1/2} = -\ln(2) \iff t_{1/2} = \frac{\ln(2)}{k}$$
+              </div>
+            </div>
+            <p class="oral-speech spoken-only">»</p>
+          </div>
+
+          <!-- LABORATOIRE INTERACTIF 2 -->
+          <div class="lab-card">
+            <div class="pb-3.5 mb-4 border-b" style="border-color: var(--border);">
+              <span class="px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider rounded-full" style="background-color: var(--accent); color: var(--accent-contrast);">Labo 02</span>
+              <h5 class="font-serif text-xl t-primary mt-1">Double graphique : $C(t) = C_0 e^{-kt}$ et $\ln(C(t)) = \ln(C_0) - kt$</h5>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 text-xs font-mono">
+              <div class="p-3.5 rounded-2xl" style="background-color: var(--glass-strong); border: 1px solid var(--border);">
+                <div class="flex justify-between mb-1.5"><label for="pk-c0">$C_0$</label><span id="pk-c0-val" style="color: var(--accent);">100 mg/L</span></div>
+                <input id="pk-c0" type="range" min="20" max="200" step="5" value="100" oninput="updatePharmaLab()" class="w-full cursor-pointer" />
+              </div>
+              <div class="p-3.5 rounded-2xl" style="background-color: var(--glass-strong); border: 1px solid var(--border);">
+                <div class="flex justify-between mb-1.5"><label for="pk-k">Constante $k$</label><span id="pk-k-val" style="color: var(--accent);">0.20 h⁻¹</span></div>
+                <input id="pk-k" type="range" min="0.05" max="0.60" step="0.01" value="0.20" oninput="updatePharmaLab()" class="w-full cursor-pointer" />
+              </div>
+              <div class="p-3.5 rounded-2xl flex flex-col justify-center" style="background-color: var(--gold-soft); border: 1px solid var(--border-strong);">
+                <div class="t-muted">Demi-vie $t_{1/2} = \frac{\ln 2}{k}$ :</div>
+                <div id="pk-t12-val" class="text-base font-bold mt-0.5" style="color: var(--gold);">3.47 heures</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div><div class="font-mono text-[11px] t-muted mb-1.5">1. Décroissance $C(t)$</div><canvas id="canvas-pk-exp" height="225"></canvas></div>
+              <div><div class="font-mono text-[11px] t-muted mb-1.5">2. Linéarisation $\ln(C(t))$</div><canvas id="canvas-pk-ln" height="225"></canvas></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- III.B + LABO 3 -->
+        <article id="s1-3b" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--accent);">Sous-partie III.B • Démonstration • 1 min 30</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">B. L'adaptation de la posologie par les suites</h4>
+            </div>
+            <button onclick="speakBlock('s1-3b-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+
+          <div id="s1-3b-speech" class="space-y-4">
+            <div class="oral-speech space-y-4 spoken-only">
+              <p>« Lors de prises répétées, on modélise la quantité de médicament $u_n$ après la $n$-ième prise par une <strong>suite arithmético-géométrique</strong> : $u_{n+1} = (1 - r)u_n + d$, où $r \in ]0;1[$ est la fraction éliminée entre deux prises et $d$ la dose injectée.</p>
+            </div>
+
+            <div id="proof-s1-3b" class="math-proof-box">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b" style="border-color: var(--border);">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Démonstration Mathématique — Support Tableau</span>
+                <button onclick="openBoardModal('Convergence de la suite arithmético-géométrique', 'proof-s1-3b-body')" class="btn-subtle px-2.5 py-1 text-xs font-mono rounded-full cursor-pointer">⛶ Plein écran</button>
+              </div>
+              <div id="proof-s1-3b-body" class="space-y-3 text-[15.5px] leading-relaxed t-primary">
+                <p><strong>1. Point fixe $L$ :</strong> $L = (1 - r)L + d \iff rL = d \iff L = \frac{d}{r}$.</p>
+                <p><strong>2. Suite auxiliaire $v_n = u_n - L$ :</strong> En utilisant $d = rL$ :</p>
+                $$v_{n+1} = u_{n+1} - L = (1 - r)u_n + rL - L = (1 - r)(u_n - L) = (1 - r)v_n$$
+                <p><strong>3. Limite :</strong> $(v_n)$ est géométrique de raison $q = 1 - r \in ]0 ; 1[$, donc $\lim_{n \to +\infty} v_n = 0$, d'où :</p>
+                $$\lim_{n \to +\infty} u_n = L = \frac{d}{r}$$
+              </div>
+            </div>
+
+            <p class="oral-speech spoken-only">L'algorithme calcule ainsi $d = r \times L$ pour que l'équilibre $L$ reste au cœur de la fenêtre thérapeutique. »</p>
+          </div>
+
+          <!-- LABORATOIRE INTERACTIF 3 -->
+          <div class="lab-card">
+            <div class="pb-3.5 mb-4 border-b" style="border-color: var(--border);">
+              <span class="px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider rounded-full" style="background-color: var(--accent); color: var(--accent-contrast);">Labo 03</span>
+              <h5 class="font-serif text-xl t-primary mt-1">Simulateur de Posologie : $u_{n+1} = (1 - r)u_n + d$</h5>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 text-xs font-mono">
+              <div class="p-3.5 rounded-2xl" style="background-color: var(--glass-strong); border: 1px solid var(--border);">
+                <div class="flex justify-between mb-1.5"><label for="poso-d">Dose $d$</label><span id="poso-d-val" style="color: var(--accent);">40 mg</span></div>
+                <input id="poso-d" type="range" min="10" max="100" step="5" value="40" oninput="updatePosologyLab()" class="w-full cursor-pointer" />
+              </div>
+              <div class="p-3.5 rounded-2xl" style="background-color: var(--glass-strong); border: 1px solid var(--border);">
+                <div class="flex justify-between mb-1.5"><label for="poso-r">Élimination $r$</label><span id="poso-r-val" style="color: var(--accent);">0.40 (40%)</span></div>
+                <input id="poso-r" type="range" min="0.15" max="0.85" step="0.05" value="0.40" oninput="updatePosologyLab()" class="w-full cursor-pointer" />
+              </div>
+              <div id="poso-status-box" class="p-3.5 rounded-2xl flex flex-col justify-center" style="background-color: var(--accent-soft); border: 1px solid var(--border-strong);">
+                <div class="t-muted">Équilibre $L = d/r$ :</div>
+                <div id="poso-l-val" class="text-sm font-bold mt-0.5" style="color: var(--accent);">100.0 mg (Optimal ✓)</div>
+              </div>
+            </div>
+
+            <canvas id="canvas-posology" height="240"></canvas>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono t-muted mt-2">
+              <span>Zone thérapeutique : [70 ; 130 mg] • Seuil toxique &gt; 130 mg</span>
+              <span>Raison $q = 1 - r = $ <strong id="poso-q-val" class="t-primary">0.60</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CONCLUSION SUJET 1 -->
+        <article id="s1-concl" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--accent);">09:15 → 10:00 • 0 min 45</span>
+              <h3 class="font-serif text-2xl sm:text-3xl t-primary mt-0.5">Conclusion</h3>
+            </div>
+            <button onclick="speakBlock('s1-concl-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+          <div id="s1-concl-speech" class="oral-speech space-y-4 spoken-only">
+            <p>« Pour conclure, l'informatique et les mathématiques accompagnent le médicament à chaque étape : produit scalaire et Perceptron en amont pour trier les molécules ; exponentielle, logarithme et suites arithmético-géométriques en aval pour personnaliser la posologie.</p>
+            <p>Cette synergie ouvre aujourd'hui la voie aux « jumeaux numériques » capables de simuler la réponse d'un patient avant même la première prise. Je vous remercie de votre attention et suis à votre disposition pour vos questions. »</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+    <!-- === FIN PARTIE 1 : COLLE LA PARTIE 2 JUSTE EN DESSOUS === -->
+<!-- =================================================================== -->
+    <!-- ONGLET 2 : SUJET 2 — LA STRUCTURE DE L'INTELLIGENCE D'UNE IA        -->
+    <!-- =================================================================== -->
+    <section id="view-sujet2" class="hidden grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+      <!-- Sommaire Latéral -->
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 glass-card p-5">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b" style="border-color: var(--border);">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider t-muted">Sommaire Sujet 2</span>
+          <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background-color: var(--cyan-soft); color: var(--cyan);">10 min</span>
+        </div>
+
+        <nav class="space-y-1 text-xs" id="toc-s2">
+          <a href="#s2-intro" data-target="s2-intro" class="toc-item block px-3 py-2 rounded-xl flex justify-between items-center transition">
+            <span>Introduction</span><span class="font-mono text-[10.5px] opacity-65">1m15</span>
+          </a>
+
+          <div class="pt-3 pb-1 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-wider flex justify-between" style="color: var(--cyan);">
+            <span>I. Le neurone artificiel</span><span>2m30</span>
+          </div>
+          <a href="#s2-1a" data-target="s2-1a" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
+            <span>A. Modèle mathématique</span><span class="font-mono text-[10.5px] opacity-65">1m00</span>
+          </a>
+          <a href="#s2-1b" data-target="s2-1b" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
+            <span>B. Sigmoïde &amp; Labo 4</span><span class="font-mono text-[10.5px] opacity-65">1m30</span>
+          </a>
+
+          <div class="pt-3 pb-1 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-wider flex justify-between" style="color: var(--cyan);">
+            <span>II. Apprentissage</span><span>2m30</span>
+          </div>
+          <a href="#s2-2a" data-target="s2-2a" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
+            <span>A. Réseaux &amp; Erreur</span><span class="font-mono text-[10.5px] opacity-65">1m00</span>
+          </a>
+          <a href="#s2-2b" data-target="s2-2b" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
+            <span>B. Gradient &amp; Labo 5</span><span class="font-mono text-[10.5px] opacity-65">1m30</span>
+          </a>
+
+          <div class="pt-3 pb-1 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-wider flex justify-between" style="color: var(--cyan);">
+            <span>III. Transformers</span><span>3m00</span>
+          </div>
+          <a href="#s2-3a" data-target="s2-3a" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
+            <span>A. CNN, RNN &amp; Attention</span><span class="font-mono text-[10.5px] opacity-65">1m15</span>
+          </a>
+          <a href="#s2-3b" data-target="s2-3b" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
+            <span>B. Softmax &amp; Labo 6</span><span class="font-mono text-[10.5px] opacity-65">1m45</span>
+          </a>
+
+          <a href="#s2-concl" data-target="s2-concl" class="toc-item block mt-3 pt-2.5 border-t px-3 py-2 rounded-xl flex justify-between items-center transition" style="border-color: var(--border);">
+            <span>Conclusion</span><span class="font-mono text-[10.5px] opacity-65">0m45</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Colonne Principale Sujet 2 -->
+      <div id="sujet2-body" class="lg:col-span-9 space-y-6">
+
+        <div class="glass-card p-6 sm:p-8" style="border-top: 3px solid var(--cyan);">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-[11px]">
+            <span style="color: var(--cyan);">SUJET 02 // FONDEMENTS MATHÉMATIQUES DES RÉSEAUX DE NEURONES</span>
+            <span class="px-2.5 py-0.5 rounded-full t-muted" style="background-color: var(--glass-subtle);">Durée calibrée : 10 min 00</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl t-primary leading-tight">
+            La structure de l'intelligence d'une IA
+          </h2>
+        </div>
+
+        <!-- INTRODUCTION SUJET 2 -->
+        <article id="s2-intro" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--cyan);">00:00 → 01:15 • 1 min 15</span>
+              <h3 class="font-serif text-2xl sm:text-3xl t-primary mt-0.5">Introduction : Accroche, problématique et plan</h3>
+            </div>
+            <button onclick="speakBlock('s2-intro-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+
+          <div id="s2-intro-speech" class="oral-speech space-y-4 spoken-only">
+            <p>« Bonjour à toutes et à tous. Capable de rédiger une dissertation, de diagnostiquer une pathologie sur une radiographie ou d'écrire du code informatique en quelques secondes, l'intelligence artificielle générative donne aujourd'hui l'illusion de penser comme un être humain. Pourtant, derrière cette apparente magie linguistique, il n'y a ni conscience, ni intuition : il n'y a que de l'algèbre et de l'analyse mathématique.</p>
+            <div class="p-4 rounded-2xl" style="background-color: var(--cyan-soft); border: 1px solid var(--border-strong); color: var(--text-primary);">
+              Dès lors, <strong>comment des outils mathématiques élémentaires — fonctions, dérivées et probabilités — s'organisent-ils pour bâtir l'intelligence d'un modèle d'IA moderne ?</strong>
+            </div>
+            <p>Pour y répondre, nous partirons dans un premier temps de l'unité élémentaire du système : le neurone artificiel et sa fonction d'activation. Dans un deuxième temps, nous verrons comment des millions de neurones s'organisent en réseau et apprennent grâce au calcul différentiel. Enfin, dans un troisième temps, nous analyserons l'évolution des architectures jusqu'aux modèles de langage actuels et la fonction Softmax. »</p>
+          </div>
+        </article>
+
+        <!-- EN-TÊTE PARTIE I -->
+        <div class="section-divider is-s2 flex items-center justify-between px-5 py-3.5 rounded-2xl">
+          <h3 class="font-serif text-2xl t-primary">I. Le neurone artificiel : la brique de base</h3>
+          <span class="font-mono text-xs font-semibold" style="color: var(--cyan);">2 min 30</span>
+        </div>
+
+        <!-- I.A -->
+        <article id="s2-1a" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--cyan);">Sous-partie I.A • 1 min 00</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">A. De l'inspiration biologique au modèle mathématique</h4>
+            </div>
+            <button onclick="speakBlock('s2-1a-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+          <div id="s2-1a-speech" class="oral-speech space-y-4 spoken-only">
+            <p>« En 1943, McCulloch et Pitts ont traduit le neurone biologique en un objet mathématique : le <strong>neurone formel</strong>. Il reçoit des entrées numériques $x_1, \dots, x_n$, associe à chacune un <strong>poids</strong> $w_i$ et ajoute un <strong>biais</strong> $b$ :</p>
+            $$z = w_1 x_1 + w_2 x_2 + \dots + w_n x_n + b$$
+            <p>À ce stade, l'opération est strictement linéaire. Empiler des milliers de neurones sans non-linéarité reviendrait à une simple fonction affine, incapable de modéliser des phénomènes complexes. »</p>
+          </div>
+        </article>
+
+        <!-- I.B + LABO 4 -->
+        <article id="s2-1b" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--cyan);">Sous-partie I.B • Démonstration • 1 min 30</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">B. La fonction d'activation Sigmoïde et sa dérivée</h4>
+            </div>
+            <button onclick="speakBlock('s2-1b-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+
+          <div id="s2-1b-speech" class="space-y-4">
+            <p class="oral-speech spoken-only">« Pour introduire de la non-linéarité, on applique à $z$ une fonction d'activation, comme la fonction <strong>Sigmoïde</strong> : $\sigma(z) = \frac{1}{1 + e^{-z}}$.</p>
+
+            <div id="proof-s2-1b" class="math-proof-box s2-proof">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b" style="border-color: var(--border);">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Démonstration Mathématique — Support Tableau</span>
+                <button onclick="openBoardModal('Propriétés analytiques et dérivée de la Sigmoïde', 'proof-s2-1b-body')" class="btn-subtle px-2.5 py-1 text-xs font-mono rounded-full cursor-pointer">⛶ Plein écran</button>
+              </div>
+              <div id="proof-s2-1b-body" class="space-y-3 text-[15.5px] leading-relaxed t-primary">
+                <p><strong>1. Définition &amp; Limites :</strong> $\forall z \in \mathbb{R}$, $e^{-z} > 0 \implies 1 + e^{-z} > 1 > 0$. Donc $\sigma$ est dérivable sur $\mathbb{R}$, avec $\lim_{-\infty} \sigma = 0$ et $\lim_{+\infty} \sigma = 1$.</p>
+                <p><strong>2. Dérivée :</strong> En posant $u(z) = 1 + e^{-z}$ ($u'(z) = -e^{-z}$) et avec $(1/u)' = -u'/u^2$ :</p>
+                $$\sigma'(z) = \frac{e^{-z}}{(1 + e^{-z})^2} = \sigma(z)\bigl(1 - \sigma(z)\bigr)$$
+                <p><strong>3. Conséquence :</strong> $\sigma'(z) > 0$ sur $\mathbb{R}$, donc $\sigma$ est <strong>strictement croissante</strong> et transforme tout score réel en probabilité dans $]0;1[$. De plus, sa dérivée se calcule instantanément à partir de $\sigma(z)$.</p>
+              </div>
+            </div>
+            <p class="oral-speech spoken-only">»</p>
+          </div>
+
+          <!-- LABORATOIRE INTERACTIF 4 -->
+          <div class="lab-card">
+            <div class="pb-3.5 mb-4 border-b" style="border-color: var(--border);">
+              <span class="px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider rounded-full" style="background-color: var(--cyan); color: #ffffff;">Labo 04</span>
+              <h5 class="font-serif text-xl t-primary mt-1">Explorateur de la Sigmoïde $\sigma(z)$ et de sa dérivée $\sigma'(z)$</h5>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4 text-xs font-mono">
+              <div class="md:col-span-2 p-3.5 rounded-2xl" style="background-color: var(--glass-strong); border: 1px solid var(--border);">
+                <div class="flex justify-between mb-1.5"><label for="sig-z">Somme $z \in [-6, 6]$</label><span id="sig-z-val" style="color: var(--cyan);">0.0</span></div>
+                <input id="sig-z" type="range" min="-6" max="6" step="0.1" value="0" oninput="updateSigmoidLab()" class="w-full range-s2 cursor-pointer" />
+              </div>
+              <div class="p-3.5 rounded-2xl" style="background-color: var(--cyan-soft); border: 1px solid var(--border);">
+                <div class="t-muted">Sortie $\sigma(z)$ :</div>
+                <div id="sig-out-val" class="text-base font-bold mt-0.5" style="color: var(--cyan);">0.500</div>
+              </div>
+              <div class="p-3.5 rounded-2xl" style="background-color: var(--gold-soft); border: 1px solid var(--border);">
+                <div class="t-muted">Pente $\sigma'(z)$ :</div>
+                <div id="sig-der-val" class="text-base font-bold mt-0.5" style="color: var(--gold);">0.250</div>
+              </div>
+            </div>
+
+            <canvas id="canvas-sigmoid" height="240"></canvas>
+          </div>
+        </article>
+
+        <!-- EN-TÊTE PARTIE II -->
+        <div class="section-divider is-s2 flex items-center justify-between px-5 py-3.5 rounded-2xl">
+          <h3 class="font-serif text-2xl t-primary">II. L'architecture et l'apprentissage du réseau</h3>
+          <span class="font-mono text-xs font-semibold" style="color: var(--cyan);">2 min 30</span>
+        </div>
+
+        <!-- II.A -->
+        <article id="s2-2a" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--cyan);">Sous-partie II.A • 1 min 00</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">A. Les réseaux profonds et la mesure de l'erreur</h4>
+            </div>
+            <button onclick="speakBlock('s2-2a-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+          <div id="s2-2a-speech" class="oral-speech space-y-4 spoken-only">
+            <p>« En assemblant des millions de neurones en couches (entrée, couches cachées, sortie), on obtient le <strong>Deep Learning</strong>. L'information circule vers l'avant pour produire une prédiction $\hat{y}$, que l'on compare à la vraie valeur via une fonction de coût, comme l'erreur quadratique $E = \frac{1}{2}(\hat{y} - y_{\text{vrai}})^2$. Apprendre consiste à minimiser $E$. »</p>
+          </div>
+        </article>
+
+        <!-- II.B + LABO 5 -->
+        <article id="s2-2b" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--cyan);">Sous-partie II.B • Démonstration • 1 min 30</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">B. La descente de gradient et la rétropropagation</h4>
+            </div>
+            <button onclick="speakBlock('s2-2b-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+
+          <div id="s2-2b-speech" class="space-y-4">
+            <p class="oral-speech spoken-only">« Pour faire baisser $E(w)$, on se déplace dans le sens opposé au signe de sa dérivée : $w_{\text{nouveau}} = w_{\text{ancien}} - \eta \frac{\partial E}{\partial w}$.</p>
+
+            <div id="proof-s2-2b" class="math-proof-box s2-proof">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b" style="border-color: var(--border);">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Démonstration Mathématique — Support Tableau</span>
+                <button onclick="openBoardModal('Rétropropagation & Dérivation composée', 'proof-s2-2b-body')" class="btn-subtle px-2.5 py-1 text-xs font-mono rounded-full cursor-pointer">⛶ Plein écran</button>
+              </div>
+              <div id="proof-s2-2b-body" class="space-y-3 text-[15.5px] leading-relaxed t-primary">
+                <p><strong>1. Règle de la chaîne :</strong> $(g \circ f)'(x) = f'(x) \cdot g'(f(x))$.</p>
+                <p><strong>2. Application au neurone :</strong> $w_1 \to z \to \hat{y} = \sigma(z) \to E(\hat{y})$ :</p>
+                $$\frac{\partial E}{\partial w_1} = \frac{\partial E}{\partial \hat{y}} \times \frac{\partial \hat{y}}{\partial z} \times \frac{\partial z}{\partial w_1} = (\hat{y} - y_{\text{vrai}}) \cdot \sigma'(z) \cdot x_1$$
+              </div>
+            </div>
+            <p class="oral-speech spoken-only">L'erreur est ainsi propagée à rebours, de la sortie vers l'entrée. »</p>
+          </div>
+
+          <!-- LABORATOIRE INTERACTIF 5 -->
+          <div class="lab-card">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-4 border-b" style="border-color: var(--border);">
+              <div>
+                <span class="px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider rounded-full" style="background-color: var(--cyan); color: #ffffff;">Labo 05</span>
+                <h5 class="font-serif text-xl t-primary mt-1">Simulateur de Descente de Gradient sur $E(w)$</h5>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="gradientStep()" class="px-3 py-1.5 text-xs font-semibold rounded-full cursor-pointer" style="background-color: var(--cyan); color: #ffffff;">1 étape</button>
+                <button onclick="gradientConverge()" class="px-3 py-1.5 text-xs font-semibold rounded-full cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">Converger</button>
+                <button onclick="gradientReset()" class="btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">↺ Reset</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4 text-xs font-mono">
+              <div class="p-3.5 rounded-2xl" style="background-color: var(--glass-strong); border: 1px solid var(--border);">
+                <div class="flex justify-between mb-1.5"><label for="gd-eta">Pas $\eta$</label><span id="gd-eta-val" style="color: var(--cyan);">0.20</span></div>
+                <input id="gd-eta" type="range" min="0.05" max="0.95" step="0.05" value="0.20" oninput="updateGradientInfo()" class="w-full range-s2 cursor-pointer" />
+              </div>
+              <div class="p-3.5 rounded-2xl flex flex-col justify-center" style="background-color: var(--glass-strong); border: 1px solid var(--border);">
+                <div class="t-muted">Position &amp; Erreur :</div>
+                <div id="gd-pos-val" class="font-bold mt-0.5 t-primary">w = -3.50 • E = 10.12</div>
+              </div>
+              <div id="gd-dir-box" class="p-3.5 rounded-2xl flex flex-col justify-center" style="background-color: var(--gold-soft); border: 1px solid var(--border-strong);">
+                <div class="t-muted">Signe de $E'(w)$ :</div>
+                <div id="gd-der-val" class="font-bold mt-0.5" style="color: var(--gold);">E'(w) &lt; 0 → On augmente w</div>
+              </div>
+            </div>
+
+            <canvas id="canvas-gradient" height="235"></canvas>
+          </div>
+        </article>
+
+        <!-- EN-TÊTE PARTIE III -->
+        <div class="section-divider is-s2 flex items-center justify-between px-5 py-3.5 rounded-2xl">
+          <h3 class="font-serif text-2xl t-primary">III. L'évolution des architectures vers les modèles de langage</h3>
+          <span class="font-mono text-xs font-semibold" style="color: var(--cyan);">3 min 00</span>
+        </div>
+
+        <!-- III.A -->
+        <article id="s2-3a" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--cyan);">Sous-partie III.A • 1 min 15</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">A. Des réseaux spécialisés (CNN et RNN) à l'attention</h4>
+            </div>
+            <button onclick="speakBlock('s2-3a-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+          <div id="s2-3a-speech" class="oral-speech space-y-4 spoken-only">
+            <p>« Les architectures se sont spécialisées : les <strong>CNN</strong> appliquent des filtres de convolution sur les images, et les <strong>RNN</strong> introduisent une boucle de mémoire pour les séquences. Pour dépasser la perte de mémoire sur les longs textes, l'architecture <strong>Transformer</strong> (2017) relie directement chaque mot à tous les autres grâce au mécanisme d'attention. »</p>
+          </div>
+        </article>
+
+        <!-- III.B + LABO 6 -->
+        <article id="s2-3b" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--cyan);">Sous-partie III.B • Démonstration • 1 min 45</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">B. Les Transformers et la fonction Softmax</h4>
+            </div>
+            <button onclick="speakBlock('s2-3b-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+
+          <div id="s2-3b-speech" class="space-y-4">
+            <p class="oral-speech spoken-only">« Un modèle de langage attribue un score réel $z_i$ à chaque mot de son vocabulaire, puis applique la fonction <strong>Softmax</strong> :</p>
+
+            <div id="proof-s2-3b" class="math-proof-box s2-proof">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b" style="border-color: var(--border);">
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Démonstration Mathématique — Support Tableau</span>
+                <button onclick="openBoardModal('Loi de probabilité discrète définie par Softmax', 'proof-s2-3b-body')" class="btn-subtle px-2.5 py-1 text-xs font-mono rounded-full cursor-pointer">⛶ Plein écran</button>
+              </div>
+              <div id="proof-s2-3b-body" class="space-y-3 text-[15.5px] leading-relaxed t-primary">
+                $$p_i = \frac{e^{z_i}}{\sum_{j=1}^{N} e^{z_j}}$$
+                <p><strong>1. Positivité :</strong> $\forall k, e^{z_k} > 0$, donc le numérateur et le dénominateur sont strictement positifs, d'où $p_i > 0$.</p>
+                <p><strong>2. Normalisation :</strong></p>
+                $$\sum_{i=1}^{N} p_i = \frac{\sum_{i=1}^{N} e^{z_i}}{\sum_{j=1}^{N} e^{z_j}} = 1$$
+                <p><strong>3. Conclusion :</strong> Softmax définit rigoureusement une <strong>loi de probabilité discrète</strong> sur le vocabulaire. »</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- LABORATOIRE INTERACTIF 6 -->
+          <div class="lab-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b" style="border-color: var(--border);">
+              <div>
+                <span class="px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider rounded-full" style="background-color: var(--cyan); color: #ffffff;">Labo 06</span>
+                <h5 class="font-serif text-xl t-primary mt-1">Calculateur Softmax en temps réel</h5>
+              </div>
+              <div class="px-3 py-1 rounded-full font-mono text-xs font-bold" style="background-color: var(--accent-soft); color: var(--accent);">
+                Somme $\sum p_i = $ <span id="softmax-sum">1.000</span> ✓
+              </div>
+            </div>
+
+            <div class="text-xs font-mono t-secondary mb-3.5 p-3 rounded-xl" style="background-color: var(--glass-strong); border: 1px solid var(--border);">
+              Contexte : <strong class="t-primary">« Le médecin prescrit un ... »</strong> — Ajustez les logits $z_i$ :
+            </div>
+            <div id="softmax-container" class="space-y-2.5"></div>
+          </div>
+        </article>
+
+        <!-- CONCLUSION SUJET 2 -->
+        <article id="s2-concl" class="glass-card p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
+            <div>
+              <span class="font-mono text-xs" style="color: var(--cyan);">09:15 → 10:00 • 0 min 45</span>
+              <h3 class="font-serif text-2xl sm:text-3xl t-primary mt-0.5">Conclusion</h3>
+            </div>
+            <button onclick="speakBlock('s2-concl-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
+          </div>
+          <div id="s2-concl-speech" class="oral-speech space-y-4 spoken-only">
+            <p>« Pour conclure, l'intelligence d'une IA moderne repose sur une architecture mathématique cohérente : Sigmoïde dérivable, descente de gradient par dérivation composée, et loi de probabilité conditionnelle via Softmax. Une IA reste un outil probabiliste qui calcule le mot le plus vraisemblable — ce qui rend l'esprit critique humain indispensable. Je vous remercie de votre attention. »</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ONGLET 3 : FICHE JURY & DOCUMENTATION GITHUB                        -->
+    <!-- =================================================================== -->
+    <section id="view-readme" class="hidden space-y-6">
+      <div class="glass-card p-6 sm:p-8 space-y-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--border);">
+          <div>
+            <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--gold);">03 // Fiche Jury &amp; Documentation GitHub</span>
+            <h2 class="font-serif text-3xl sm:text-4xl t-primary mt-1">Questions probables &amp; Programme de Terminale</h2>
+          </div>
+          <button onclick="copyReadme()" class="btn-subtle px-3.5 py-1.5 text-xs font-mono rounded-full cursor-pointer">Copier README.md</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl space-y-1.5" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <div class="font-mono text-xs font-bold" style="color: var(--accent);">1. [Sujet 1] Molécules non linéairement séparables ?</div>
+            <p class="t-secondary leading-relaxed">Le Perceptron simple ne converge pas. On utilise l'astuce du noyau (<em>Kernel Trick</em> des SVM) pour projeter les points en dimension supérieure, ou un réseau multicouche non linéaire.</p>
+          </div>
+          <div class="p-4 rounded-2xl space-y-1.5" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <div class="font-mono text-xs font-bold" style="color: var(--accent);">2. [Sujet 1] Lien entre $k$ et la fraction éliminée $r$ ?</div>
+            <p class="t-secondary leading-relaxed">Pour un intervalle $T$ entre deux prises, il reste $e^{-kT}$ du médicament : donc $1 - r = e^{-kT}$, soit $r = 1 - e^{-kT}$.</p>
+          </div>
+          <div class="p-4 rounded-2xl space-y-1.5" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <div class="font-mono text-xs font-bold" style="color: var(--cyan);">3. [Sujet 2] Pourquoi ReLU plutôt que Sigmoïde en couches cachées ?</div>
+            <p class="t-secondary leading-relaxed">Comme $\sigma'(z) \le 0{,}25$, multiplier de nombreuses dérivées fait tendre le gradient vers $0$ (<em>vanishing gradient</em>). $\text{ReLU}(z) = \max(0, z)$ a une dérivée égale à $1$ pour $z > 0$.</p>
+          </div>
+          <div class="p-4 rounded-2xl space-y-1.5" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+            <div class="font-mono text-xs font-bold" style="color: var(--cyan);">4. [Sujet 2] Que se passe-t-il si $\eta$ est trop grand ?</div>
+            <p class="t-secondary leading-relaxed">Dans $w_{n+1} = w_n - \eta E'(w_n)$, un pas trop grand fait sauter l'algorithme par-dessus le minimum, provoquant des oscillations divergentes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+    <div class="glass-card rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono t-muted">
+      <span>Grand Oral Terminale • Maths / NSI</span>
+      <span>Neo-Kyoto × Solarpunk Studio</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS JAVASCRIPT (6 LABORATOIRES + CHRONO + TTS + THÈME)            -->
+  <!-- ===================================================================== -->
+  <script>
+    const rootEl = document.documentElement;
+    function getVar(name) { return getComputedStyle(rootEl).getPropertyValue(name).trim(); }
+    function isNight() { return rootEl.getAttribute("data-theme") === "night"; }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+          throwOnError: false
+        });
+      }
+      initPerceptronLab();
+      updatePharmaLab();
+      updatePosologyLab();
+      updateSigmoidLab();
+      initGradientLab();
+      initSoftmaxLab();
+      setupScrollSpy();
+    });
+
+    window.addEventListener("resize", () => {
+      drawPerceptronCanvas(); updatePharmaLab(); updatePosologyLab(); updateSigmoidLab(); drawGradientCanvas();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") forceCloseBoardModal(); });
+
+    // Thème Jour / Nuit
+    function toggleTheme() {
+      const next = isNight() ? "day" : "night";
+      rootEl.setAttribute("data-theme", next);
+      document.getElementById("theme-icon").textContent = next === "day" ? "☀️" : "🌙";
+      document.getElementById("theme-label").textContent = next === "day" ? "Jour" : "Nuit";
+      drawPerceptronCanvas(); updatePharmaLab(); updatePosologyLab(); updateSigmoidLab(); drawGradientCanvas();
+    }
+
+    // Onglets
+    let activeTab = "sujet1";
+    function switchTab(tabName) {
+      activeTab = tabName;
+      stopSpeech();
+      ["sujet1", "sujet2", "readme"].forEach(t => {
+        const view = document.getElementById("view-" + t);
+        const btn = document.getElementById("tab-" + t);
+        btn.classList.remove("is-active-s1", "is-active-s2", "is-active-rm");
+        if (t === tabName) {
+          view.classList.remove("hidden");
+          if (t !== "readme") view.classList.add("grid");
+          btn.classList.add(t === "sujet1" ? "is-active-s1" : t === "sujet2" ? "is-active-s2" : "is-active-rm");
+        } else {
+          view.classList.add("hidden");
+          view.classList.remove("grid");
+        }
+      });
+      document.getElementById("tts-controls").classList.toggle("hidden", tabName === "readme");
+      setTimeout(() => {
+        if (tabName === "sujet1") { drawPerceptronCanvas(); updatePharmaLab(); updatePosologyLab(); }
+        else if (tabName === "sujet2") { updateSigmoidLab(); drawGradientCanvas(); }
+      }, 30);
+    }
+
+    function setupScrollSpy() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            document.querySelectorAll(".toc-item").forEach(link => {
+              link.classList.remove("active-toc", "active-toc-s2");
+              if (link.getAttribute("data-target") === id) link.classList.add(id.startsWith("s2") ? "active-toc-s2" : "active-toc");
+            });
+          }
+        });
+      }, { rootMargin: "-20% 0px -65% 0px" });
+      document.querySelectorAll("article[id]").forEach(art => observer.observe(art));
+    }
+
+    // Mode Tableau Jury & Modale
+    function toggleJuryBoardMode() {
+      const isBoard = document.body.classList.toggle("jury-board-mode");
+      document.getElementById("jury-mode-dot").style.backgroundColor = isBoard ? getVar("--gold") : getVar("--text-muted");
+      showToast(isBoard ? "Mode Tableau Jury activé" : "Discours intégral restauré");
+    }
+    function openBoardModal(title, bodyId) {
+      document.getElementById("board-modal-title").textContent = title;
+      document.getElementById("board-modal-content").innerHTML = document.getElementById(bodyId).innerHTML;
+      document.getElementById("board-modal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+    function closeBoardModal(e) { if (e.target.id === "board-modal") forceCloseBoardModal(); }
+    function forceCloseBoardModal() { document.getElementById("board-modal").classList.add("hidden"); document.body.style.overflow = ""; }
+
+    // Chronomètre 10:00
+    let timerSeconds = 0, timerInterval = null;
+    function toggleTimer() {
+      const btn = document.getElementById("timer-toggle-btn");
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = "Reprendre"; }
+      else { timerInterval = setInterval(() => { timerSeconds++; updateTimerUI(); }, 1000); btn.textContent = "Pause"; }
+    }
+    function resetTimer() { clearInterval(timerInterval); timerInterval = null; timerSeconds = 0; document.getElementById("timer-toggle-btn").textContent = "Démarrer"; updateTimerUI(); }
+    function updateTimerUI() {
+      const m = Math.floor(timerSeconds / 60), s = timerSeconds % 60;
+      document.getElementById("timer-display").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      const pct = Math.min(100, Math.round((timerSeconds / 600) * 100));
+      document.getElementById("timer-pct").textContent = pct + "%";
+      const fill = document.getElementById("timer-progress-fill");
+      fill.style.width = pct + "%";
+      const ms = document.getElementById("timer-milestone");
+      if (timerSeconds === 0) ms.textContent = "Prêt pour l'exposé";
+      else if (timerSeconds < 75) ms.textContent = "Introduction (0m00 → 1m15)";
+      else if (timerSeconds < 225) ms.textContent = "Partie I (1m15 → 3m45)";
+      else if (timerSeconds < 375) ms.textContent = "Partie II (3m45 → 6m15)";
+      else if (timerSeconds < 555) ms.textContent = "Partie III (6m15 → 9m15)";
+      else if (timerSeconds <= 600) ms.textContent = "Conclusion (9m15 → 10m00)";
+      else { ms.textContent = "Temps dépassé (> 10m00)"; fill.style.backgroundColor = getVar("--rose"); return; }
+      fill.style.backgroundColor = getVar("--accent");
+    }
+
+    // Synthèse Vocale (TTS)
+    function toggleSpeakActiveSubject() {
+      if (!("speechSynthesis" in window)) return showToast("Synthèse vocale indisponible.");
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause(); document.getElementById("tts-play-icon").textContent = "▶"; document.getElementById("tts-play-label").textContent = "Reprendre"; return;
+      }
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume(); document.getElementById("tts-play-icon").textContent = "⏸"; document.getElementById("tts-play-label").textContent = "Pause"; return;
+      }
+      speakBlock(activeTab === "sujet2" ? "sujet2-body" : "sujet1-body");
+    }
+    function speakBlock(id) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const el = document.getElementById(id); if (!el) return;
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll(".lab-card, button, .katex-mathml, .katex-html").forEach(n => n.remove());
+      const text = clone.innerText.replace(/\s+/g, " ").trim();
+      const rate = parseFloat(document.getElementById("tts-rate").value) || 1.0;
+      const u = new SpeechSynthesisUtterance(text); u.lang = "fr-FR"; u.rate = rate;
+      document.getElementById("tts-play-icon").textContent = "⏸";
+      document.getElementById("tts-play-label").textContent = "Pause";
+      document.getElementById("tts-stop-btn").classList.remove("hidden");
+      u.onend = u.onerror = resetTTSButtons;
+      window.speechSynthesis.speak(u);
+    }
+    function updateSpeechRate() { if (window.speechSynthesis?.speaking) showToast("Vitesse appliquée à la prochaine lecture."); }
+    function stopSpeech() { window.speechSynthesis?.cancel(); resetTTSButtons(); }
+    function resetTTSButtons() {
+      document.getElementById("tts-play-icon").textContent = "▶";
+      document.getElementById("tts-play-label").textContent = "Écouter";
+      document.getElementById("tts-stop-btn").classList.add("hidden");
+    }
+
+    // Toast & Export
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.remove("translate-y-2", "opacity-0"), 10);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.add("translate-y-2", "opacity-0"); setTimeout(() => t.classList.add("hidden"), 300); }, 2500);
+    }
+    function copyPythonCode() { navigator.clipboard?.writeText(document.getElementById("python-snippet").innerText); showToast("Code Python copié !"); }
+    function copyReadme() { navigator.clipboard?.writeText("# Grand Oral — Maths, Informatique & IA\nSupport autonome prêt pour GitHub Pages."); showToast("README.md copié !"); }
+    function downloadSourceHTML() {
+      const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = "index.html"; a.click(); URL.revokeObjectURL(url);
+      showToast("index.html téléchargé !");
+    }
+
+    // LABO 1 : PERCEPTRON
+    const moleculesData = [
+      { x1: -1.6, x2: 1.5, label: 1 }, { x1: -1.1, x2: 1.9, label: 1 }, { x1: -0.4, x2: 1.3, label: 1 },
+      { x1: 0.3, x2: 1.7, label: 1 },  { x1: 1.0, x2: 1.4, label: 1 },  { x1: -0.9, x2: 0.6, label: 1 },
+      { x1: -1.5, x2: -0.8, label: 0 },{ x1: -0.7, x2: -1.4, label: 0 },{ x1: 0.2, x2: -0.9, label: 0 },
+      { x1: 0.9, x2: -0.4, label: 0 }, { x1: 1.5, x2: -1.2, label: 0 }, { x1: 1.4, x2: 0.3, label: 0 }
+    ];
+    let percW1 = 0, percW2 = 0, percB = 0, percEpochs = 0, testPoint = { x1: 0.5, x2: 0.8 };
+
+    function initPerceptronLab() {
+      const c = document.getElementById("canvas-perceptron");
+      c.addEventListener("click", (e) => {
+        const r = c.getBoundingClientRect();
+        testPoint = { x1: Number((((e.clientX - r.left) / r.width) * 4.4 - 2.2).toFixed(2)), x2: Number((2.2 - ((e.clientY - r.top) / r.height) * 4.4).toFixed(2)) };
+        updatePerceptronUI(); drawPerceptronCanvas();
+      });
+      perceptronReset();
+    }
+    function perceptronStep() {
+      for (const m of moleculesData) {
+        const f = percW1 * m.x1 + percW2 * m.x2 + percB, e = m.label - (f > 0 ? 1 : 0);
+        percW1 += 0.1 * e * m.x1; percW2 += 0.1 * e * m.x2; percB += 0.1 * e;
+      }
+      percEpochs++; updatePerceptronUI(); drawPerceptronCanvas();
+    }
+    function perceptronTrain100() { for (let i = 0; i < 100; i++) perceptronStep(); showToast("Perceptron entraîné (100 époques)"); }
+    function perceptronReset() { percW1 = percW2 = percB = percEpochs = 0; updatePerceptronUI(); drawPerceptronCanvas(); }
+    function updatePerceptronUI() {
+      document.getElementById("perc-epoch").textContent = `Époque : ${percEpochs}`;
+      document.getElementById("perc-w1").textContent = percW1.toFixed(2);
+      document.getElementById("perc-w2").textContent = percW2.toFixed(2);
+      document.getElementById("perc-b").textContent = percB.toFixed(2);
+      const dot = percW1 * testPoint.x1 + percW2 * testPoint.x2 + percB, box = document.getElementById("perc-test-result");
+      if (percW1 === 0 && percW2 === 0 && percB === 0) box.innerHTML = `M(${testPoint.x1}; ${testPoint.x2}) — Lancez l'entraînement.`;
+      else box.innerHTML = `M(${testPoint.x1}; ${testPoint.x2}) → <strong>${dot > 0 ? "+" : ""}${dot.toFixed(2)}</strong> : <strong style="color:${dot > 0 ? 'var(--accent)' : 'var(--rose)'}">${dot > 0 ? "ACTIVE" : "INACTIVE"}</strong>`;
+    }
+    function drawPerceptronCanvas() {
+      const c = document.getElementById("canvas-perceptron"); if (!c) return;
+      const dpr = window.devicePixelRatio || 1, r = c.getBoundingClientRect(); if (!r.width) return;
+      c.width = r.width * dpr; c.height = 310 * dpr;
+      const ctx = c.getContext("2d"); ctx.scale(dpr, dpr);
+      const W = r.width, H = 310, toX = x => ((x + 2.2) / 4.4) * W, toY = y => ((2.2 - y) / 4.4) * H;
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = isNight() ? "rgba(74,222,168,0.12)" : "rgba(20,122,86,0.10)"; ctx.lineWidth = 1;
+      for (let g = -2; g <= 2; g += 0.5) { ctx.beginPath(); ctx.moveTo(toX(g), 0); ctx.lineTo(toX(g), H); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, toY(g)); ctx.lineTo(W, toY(g)); ctx.stroke(); }
+      ctx.strokeStyle = getVar("--text-muted"); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(W, toY(0)); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), H); ctx.stroke();
+      if (Math.abs(percW1) > 1e-4 || Math.abs(percW2) > 1e-4) {
+        ctx.strokeStyle = getVar("--cyan"); ctx.lineWidth = 2.4; ctx.beginPath();
+        if (Math.abs(percW2) > Math.abs(percW1)) { ctx.moveTo(toX(-2.2), toY(-(percW1 * -2.2 + percB) / percW2)); ctx.lineTo(toX(2.2), toY(-(percW1 * 2.2 + percB) / percW2)); }
+        else { ctx.moveTo(toX(-(percW2 * -2.2 + percB) / percW1), toY(-2.2)); ctx.lineTo(toX(-(percW2 * 2.2 + percB) / percW1), toY(2.2)); }
+        ctx.stroke();
+      }
+      for (const m of moleculesData) {
+        ctx.beginPath(); ctx.arc(toX(m.x1), toY(m.x2), 6, 0, Math.PI * 2);
+        ctx.fillStyle = m.label === 1 ? getVar("--accent") : getVar("--rose"); ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(toX(testPoint.x1), toY(testPoint.x2), 7.5, 0, Math.PI * 2);
+      ctx.fillStyle = getVar("--gold"); ctx.fill();
+    }
+
+    // LABO 2 : PHARMACOCINÉTIQUE
+    function updatePharmaLab() {
+      const c0 = parseFloat(document.getElementById("pk-c0").value), k = parseFloat(document.getElementById("pk-k").value), t12 = Math.LN2 / k;
+      document.getElementById("pk-c0-val").textContent = `${c0} mg/L`;
+      document.getElementById("pk-k-val").textContent = `${k.toFixed(2)} h⁻¹`;
+      document.getElementById("pk-t12-val").textContent = `${t12.toFixed(2)} heures`;
+      drawCurve("canvas-pk-exp", 225, (ctx, W, H, p) => {
+        const toX = t => p.l + (t / 24) * (W - p.l - p.r), toY = c => p.t + (H - p.t - p.b) - (c / 210) * (H - p.t - p.b);
+        ctx.strokeStyle = getVar("--accent"); ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let t = 0; t <= 24; t += 0.25) { const y = toY(c0 * Math.exp(-k * t)); t === 0 ? ctx.moveTo(toX(t), y) : ctx.lineTo(toX(t), y); }
+        ctx.stroke();
+        if (t12 <= 24) { ctx.fillStyle = getVar("--gold"); ctx.beginPath(); ctx.arc(toX(t12), toY(c0 / 2), 5, 0, Math.PI * 2); ctx.fill(); }
+      });
+      drawCurve("canvas-pk-ln", 225, (ctx, W, H, p) => {
+        const toX = t => p.l + (t / 24) * (W - p.l - p.r), toY = v => p.t + (H - p.t - p.b) - ((v + 4) / 10) * (H - p.t - p.b);
+        ctx.strokeStyle = getVar("--cyan"); ctx.lineWidth = 2.5; ctx.beginPath();
+        ctx.moveTo(toX(0), toY(Math.log(c0))); ctx.lineTo(toX(24), toY(Math.log(c0) - k * 24)); ctx.stroke();
+      });
+    }
+
+    // LABO 3 : POSOLOGIE
+    function updatePosologyLab() {
+      const d = parseFloat(document.getElementById("poso-d").value), r = parseFloat(document.getElementById("poso-r").value), L = d / r;
+      document.getElementById("poso-d-val").textContent = `${d} mg`;
+      document.getElementById("poso-r-val").textContent = `${r.toFixed(2)} (${Math.round(r * 100)}%)`;
+      document.getElementById("poso-q-val").textContent = (1 - r).toFixed(2);
+      const lEl = document.getElementById("poso-l-val");
+      lEl.textContent = L < 70 ? `${L.toFixed(1)} mg (Sous-dosage)` : L > 130 ? `${L.toFixed(1)} mg (Toxique)` : `${L.toFixed(1)} mg (Optimal ✓)`;
+      lEl.style.color = L < 70 ? getVar("--gold") : L > 130 ? getVar("--rose") : getVar("--accent");
+      drawCurve("canvas-posology", 240, (ctx, W, H, p) => {
+        const maxU = Math.max(165, L * 1.15), toX = n => p.l + ((n - 1) / 14) * (W - p.l - p.r), toY = u => p.t + (H - p.t - p.b) - (u / maxU) * (H - p.t - p.b);
+        ctx.fillStyle = "rgba(20, 122, 86, 0.14)"; ctx.fillRect(p.l, toY(130), W - p.l - p.r, toY(70) - toY(130));
+        ctx.setLineDash([5, 5]); ctx.strokeStyle = getVar("--gold"); ctx.beginPath(); ctx.moveTo(p.l, toY(L)); ctx.lineTo(W - p.r, toY(L)); ctx.stroke(); ctx.setLineDash([]);
+        let u = d; ctx.strokeStyle = getVar("--accent"); ctx.lineWidth = 2; ctx.beginPath();
+        for (let n = 1; n <= 15; n++) { n === 1 ? ctx.moveTo(toX(n), toY(u)) : ctx.lineTo(toX(n), toY(u)); u = (1 - r) * u + d; }
+        ctx.stroke();
+      });
+    }
+
+    // LABO 4 : SIGMOÏDE
+    function updateSigmoidLab() {
+      const z0 = parseFloat(document.getElementById("sig-z").value), sig = 1 / (1 + Math.exp(-z0)), der = sig * (1 - sig);
+      document.getElementById("sig-z-val").textContent = z0.toFixed(1);
+      document.getElementById("sig-out-val").textContent = sig.toFixed(3);
+      document.getElementById("sig-der-val").textContent = der.toFixed(3);
+      drawCurve("canvas-sigmoid", 240, (ctx, W, H, p) => {
+        const toX = z => p.l + ((z + 6) / 12) * (W - p.l - p.r), toY = y => p.t + (H - p.t - p.b) - (y / 1.1) * (H - p.t - p.b);
+        ctx.strokeStyle = getVar("--gold"); ctx.lineWidth = 1.8; ctx.beginPath();
+        for (let z = -6; z <= 6; z += 0.15) { const s = 1 / (1 + Math.exp(-z)); z === -6 ? ctx.moveTo(toX(z), toY(s * (1 - s))) : ctx.lineTo(toX(z), toY(s * (1 - s))); }
+        ctx.stroke();
+        ctx.strokeStyle = getVar("--cyan"); ctx.lineWidth = 2.6; ctx.beginPath();
+        for (let z = -6; z <= 6; z += 0.15) { const s = 1 / (1 + Math.exp(-z)); z === -6 ? ctx.moveTo(toX(z), toY(s)) : ctx.lineTo(toX(z), toY(s)); }
+        ctx.stroke();
+        ctx.fillStyle = getVar("--cyan"); ctx.beginPath(); ctx.arc(toX(z0), toY(sig), 5.5, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    // LABO 5 : DESCENTE DE GRADIENT
+    let gdW = -3.5, gdHist = [-3.5];
+    function initGradientLab() { gradientReset(); }
+    function gradientStep() {
+      const eta = parseFloat(document.getElementById("gd-eta").value);
+      gdW = gdW - eta * (gdW - 1); gdHist.push(gdW); if (gdHist.length > 25) gdHist.shift();
+      updateGradientInfo(); drawGradientCanvas();
+    }
+    function gradientConverge() { for (let i = 0; i < 16; i++) gradientStep(); }
+    function gradientReset() { gdW = -3.5; gdHist = [-3.5]; updateGradientInfo(); drawGradientCanvas(); }
+    function updateGradientInfo() {
+      document.getElementById("gd-eta-val").textContent = parseFloat(document.getElementById("gd-eta").value).toFixed(2);
+      const err = 0.5 * (gdW - 1) ** 2, der = gdW - 1;
+      document.getElementById("gd-pos-val").textContent = `w = ${gdW.toFixed(2)} • E = ${err.toFixed(2)}`;
+      document.getElementById("gd-der-val").textContent = Math.abs(der) < 0.03 ? "Minimum atteint (w*=1) ✓" : der < 0 ? `E'=${der.toFixed(2)} < 0 → +w` : `E'=+${der.toFixed(2)} > 0 → -w`;
+    }
+    function drawGradientCanvas() {
+      drawCurve("canvas-gradient", 235, (ctx, W, H, p) => {
+        const toX = w => p.l + ((w + 4.5) / 10) * (W - p.l - p.r), toY = e => p.t + (H - p.t - p.b) - (e / 14) * (H - p.t - p.b);
+        ctx.strokeStyle = getVar("--cyan"); ctx.lineWidth = 2.4; ctx.beginPath();
+        for (let w = -4.2; w <= 5.5; w += 0.15) { const y = toY(0.5 * (w - 1) ** 2); w === -4.2 ? ctx.moveTo(toX(w), y) : ctx.lineTo(toX(w), y); }
+        ctx.stroke();
+        ctx.strokeStyle = getVar("--gold"); ctx.lineWidth = 1.6; ctx.beginPath();
+        gdHist.forEach((w, i) => { const y = toY(0.5 * (w - 1) ** 2); i === 0 ? ctx.moveTo(toX(w), y) : ctx.lineTo(toX(w), y); });
+        ctx.stroke();
+        ctx.fillStyle = getVar("--rose"); ctx.beginPath(); ctx.arc(toX(gdW), toY(0.5 * (gdW - 1) ** 2), 6, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    // Helper générique Canvas
+    function drawCurve(id, H, fn) {
+      const c = document.getElementById(id); if (!c) return;
+      const dpr = window.devicePixelRatio || 1, r = c.getBoundingClientRect(); if (!r.width) return;
+      c.width = r.width * dpr; c.height = H * dpr;
+      const ctx = c.getContext("2d"); ctx.scale(dpr, dpr);
+      const p = { l: 36, r: 16, t: 16, b: 24 };
+      ctx.clearRect(0, 0, r.width, H);
+      ctx.strokeStyle = getVar("--text-muted"); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, H - p.b); ctx.lineTo(r.width - p.r, H - p.b); ctx.stroke();
+      fn(ctx, r.width, H, p);
+    }
+
+    // LABO 6 : SOFTMAX
+    const softmaxCandidates = [
+      { word: "médicament", z: 3.1 }, { word: "traitement", z: 2.0 }, { word: "bilan", z: 0.7 }, { word: "repos", z: -0.6 }
+    ];
+    function initSoftmaxLab() { renderSoftmaxUI(); }
+    function updateSoftmaxScore(i, v) { softmaxCandidates[i].z = parseFloat(v); renderSoftmaxUI(); }
+    function renderSoftmaxUI() {
+      const box = document.getElementById("softmax-container"); if (!box) return;
+      const exps = softmaxCandidates.map(c => Math.exp(c.z)), sum = exps.reduce((a, b) => a + b, 0);
+      const probs = exps.map(e => e / sum);
+      document.getElementById("softmax-sum").textContent = probs.reduce((a, b) => a + b, 0).toFixed(3);
+      let maxI = 0; probs.forEach((p, i) => { if (p > probs[maxI]) maxI = i; });
+      box.innerHTML = softmaxCandidates.map((it, i) => {
+        const pct = (probs[i] * 100).toFixed(1), best = i === maxI;
+        return `<div class="p-3.5 rounded-2xl transition" style="background-color: var(--glass-strong); border: 1px solid ${best ? 'var(--cyan)' : 'var(--border)'};">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center font-mono text-xs">
+            <div class="sm:col-span-3 flex items-center gap-2"><span class="font-bold t-primary">« ${it.word} »</span>${best ? '<span class="px-2 py-0.5 text-[9.5px] rounded-full" style="background:var(--cyan);color:#fff;">Prédit</span>' : ''}</div>
+            <div class="sm:col-span-4 flex items-center gap-2"><span class="t-muted w-14">z${i + 1}=${it.z.toFixed(1)}</span><input type="range" min="-3" max="5" step="0.1" value="${it.z}" oninput="updateSoftmaxScore(${i}, this.value)" class="w-full range-s2 cursor-pointer" /></div>
+            <div class="sm:col-span-5 flex items-center gap-3"><div class="w-full h-2.5 rounded-full overflow-hidden" style="background:var(--glass-subtle);"><div class="h-full rounded-full" style="width:${pct}%;background:${best ? 'var(--cyan)' : 'var(--text-muted)'};"></div></div><span class="font-bold w-24 text-right t-primary">${pct}%</span></div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+  </script>
+</body>
+</html>
