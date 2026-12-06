@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Grand Oral Studio — Mathématiques, Informatique &amp; IA</title>
-  <meta name="description" content="Support interactif de Grand Oral Terminale (Maths / NSI) — DA Neo-Kyoto × Solarpunk avec 6 laboratoires numériques." />
+  <title>Grand Oral Studio — Mathématiques, Informatique &amp; IA (3D)</title>
+  <meta name="description" content="Support interactif de Grand Oral Terminale (Maths / NSI) — DA Neo-Kyoto × Solarpunk avec 6 laboratoires numériques dont Perceptron 3D." />
 
   <!-- Google Fonts : Instrument Serif, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -119,7 +119,6 @@
     .t-secondary { color: var(--text-secondary); }
     .t-muted     { color: var(--text-muted); }
 
-    /* Cartes en verre Solarpunk */
     .glass-card {
       background-color: var(--glass-bg);
       border: 1px solid var(--border);
@@ -131,7 +130,6 @@
     }
     .glass-card:hover { border-color: var(--border-strong); }
 
-    /* Typographie calibrée pour la lecture orale (16.5px, interligne 1.8, 72ch) */
     .oral-speech {
       font-size: 16.5px;
       line-height: 1.82;
@@ -140,7 +138,6 @@
     }
     .oral-speech strong { color: var(--text-primary); font-weight: 600; }
 
-    /* Mode Tableau Jury */
     body.jury-board-mode .spoken-only { display: none !important; }
     body.jury-board-mode .math-proof-box {
       font-size: 1.08rem;
@@ -149,7 +146,6 @@
       box-shadow: 0 16px 36px -14px rgba(20, 122, 86, 0.24);
     }
 
-    /* Planche Démonstration Mathématique — Support Tableau */
     .math-proof-box {
       background-color: var(--proof-bg);
       border: 1px solid var(--border-strong);
@@ -164,7 +160,6 @@
       border-left-color: var(--cyan);
     }
 
-    /* Encadré Laboratoire Interactif */
     .lab-card {
       background-color: var(--lab-bg);
       border: 1px solid var(--border);
@@ -188,28 +183,17 @@
       border: 1px solid var(--border);
     }
 
-    /* Sommaire actif */
     .toc-item { color: var(--text-secondary); }
     .toc-item:hover { background-color: var(--glass-subtle); color: var(--text-primary); }
-    .toc-item.active-toc {
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .toc-item.active-toc-s2 {
-      background-color: var(--cyan-soft);
-      color: var(--cyan);
-      font-weight: 600;
-    }
+    .toc-item.active-toc { background-color: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .toc-item.active-toc-s2 { background-color: var(--cyan-soft); color: var(--cyan); font-weight: 600; }
 
-    /* Onglets segmentés */
     .tab-pill { color: var(--text-secondary); transition: all 0.22s var(--ease-zen); }
     .tab-pill:hover { color: var(--text-primary); }
     .tab-pill.is-active-s1 { background-color: var(--accent); color: var(--accent-contrast); }
     .tab-pill.is-active-s2 { background-color: var(--cyan); color: #ffffff; }
     .tab-pill.is-active-rm { background-color: var(--gold); color: #10241c; }
 
-    /* Boutons utilitaires */
     .btn-subtle {
       background-color: var(--glass-subtle);
       border: 1px solid var(--border);
@@ -238,7 +222,7 @@
 <body class="relative">
 
   <!-- ===================================================================== -->
-  <!-- FOND ATMOSPHÉRIQUE NEO-KYOTO × SOLARPUNK (DISCRET & LISIBLE)          -->
+  <!-- FOND ATMOSPHÉRIQUE NEO-KYOTO × SOLARPUNK                              -->
   <!-- ===================================================================== -->
   <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
     <svg class="w-full h-full opacity-55" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
@@ -300,14 +284,14 @@
               Grand Oral • Terminale
             </span>
             <span class="px-2.5 py-0.5 rounded-full t-muted" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-              Spécialités Maths / NSI
+              Spécialités Maths / NSI • Espace 3D
             </span>
           </div>
           <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.06] tracking-tight t-primary">
             Mathématiques, Informatique &amp; Intelligence Artificielle
           </h1>
           <p class="text-xs sm:text-sm t-muted">
-            Discours calibrés sur 10 minutes, démonstrations rigoureuses du programme de Terminale et 6 laboratoires interactifs.
+            Discours calibrés sur 10 minutes, démonstrations rigoureuses du programme de Terminale et 6 laboratoires interactifs (dont Perceptron 3D).
           </p>
         </div>
 
@@ -407,7 +391,7 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
     <!-- =================================================================== -->
-    <!-- ONGLET 1 : SUJET 1 — RÉPONSE MÉDICAMENTEUSE & INFORMATIQUE          -->
+    <!-- ONGLET 1 : SUJET 1 — RÉPONSE MÉDICAMENTEUSE & INFORMATIQUE (3D)     -->
     <!-- =================================================================== -->
     <section id="view-sujet1" class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
@@ -424,23 +408,23 @@
           </a>
 
           <div class="pt-3 pb-1 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-wider flex justify-between" style="color: var(--accent);">
-            <span>I. Conception &amp; Tri</span><span>2m30</span>
+            <span>I. Conception &amp; Tri 3D</span><span>2m30</span>
           </div>
           <a href="#s1-1a" data-target="s1-1a" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
-            <span>A. Criblage virtuel</span><span class="font-mono text-[10.5px] opacity-65">1m00</span>
+            <span>A. Criblage virtuel 3D</span><span class="font-mono text-[10.5px] opacity-65">1m00</span>
           </a>
           <a href="#s1-1b" data-target="s1-1b" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
-            <span>B. Produit scalaire (Démo)</span><span class="font-mono text-[10.5px] opacity-65">1m30</span>
+            <span>B. Plan séparateur (Démo)</span><span class="font-mono text-[10.5px] opacity-65">1m30</span>
           </a>
 
           <div class="pt-3 pb-1 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-wider flex justify-between" style="color: var(--accent);">
-            <span>II. Perceptron &amp; Python</span><span>2m30</span>
+            <span>II. Perceptron 3D &amp; Python</span><span>2m30</span>
           </div>
           <a href="#s1-2a" data-target="s1-2a" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
-            <span>A. Algorithme Perceptron</span><span class="font-mono text-[10.5px] opacity-65">1m30</span>
+            <span>A. Algorithme Perceptron 3D</span><span class="font-mono text-[10.5px] opacity-65">1m30</span>
           </a>
           <a href="#s1-2b" data-target="s1-2b" class="toc-item block px-3 py-1.5 rounded-xl flex justify-between items-center transition">
-            <span>B. Python &amp; Labo 1</span><span class="font-mono text-[10.5px] opacity-65">1m00</span>
+            <span>B. Python &amp; Labo 1 (3D)</span><span class="font-mono text-[10.5px] opacity-65">1m00</span>
           </a>
 
           <div class="pt-3 pb-1 px-3 font-mono text-[10.5px] font-semibold uppercase tracking-wider flex justify-between" style="color: var(--accent);">
@@ -464,7 +448,7 @@
 
         <div class="glass-card p-6 sm:p-8" style="border-top: 3px solid var(--accent);">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-[11px]">
-            <span style="color: var(--accent);">SUJET 01 // MODÉLISATION BIOMÉDICALE &amp; ALGORITHMES</span>
+            <span style="color: var(--accent);">SUJET 01 // MODÉLISATION BIOMÉDICALE &amp; GÉOMÉTRIE 3D</span>
             <span class="px-2.5 py-0.5 rounded-full t-muted" style="background-color: var(--glass-subtle);">Durée calibrée : 10 min 00</span>
           </div>
           <h2 class="font-serif text-3xl sm:text-4xl t-primary leading-tight">
@@ -488,13 +472,13 @@
             <div class="p-4 rounded-2xl" style="background-color: var(--accent-soft); border: 1px solid var(--border-strong); color: var(--text-primary);">
               Dès lors, <strong>comment les outils mathématiques et algorithmiques permettent-ils de sélectionner une molécule efficace et d'adapter précisément son dosage à l'organisme humain ?</strong>
             </div>
-            <p>Pour répondre à cette question, nous verrons dans un premier temps comment le tri géométrique permet d'isoler les meilleures molécules candidates. Dans un deuxième temps, nous étudierons la traduction algorithmique de ce tri grâce au Perceptron et au langage Python. Enfin, dans un troisième temps, nous analyserons comment les fonctions et les suites modélisent le devenir du médicament dans le corps. »</p>
+            <p>Pour répondre à cette question, nous verrons dans un premier temps comment le tri géométrique dans l'espace 3D permet d'isoler les meilleures molécules candidates. Dans un deuxième temps, nous étudierons la traduction algorithmique de ce tri grâce au Perceptron 3D et au langage Python. Enfin, dans un troisième temps, nous analyserons comment les fonctions et les suites modélisent le devenir du médicament dans le corps. »</p>
           </div>
         </article>
 
         <!-- EN-TÊTE PARTIE I -->
         <div class="section-divider flex items-center justify-between px-5 py-3.5 rounded-2xl">
-          <h3 class="font-serif text-2xl t-primary">I. La conception du médicament et le tri géométrique</h3>
+          <h3 class="font-serif text-2xl t-primary">I. La conception du médicament et le tri géométrique en 3D</h3>
           <span class="font-mono text-xs font-semibold" style="color: var(--accent);">2 min 30</span>
         </div>
 
@@ -503,13 +487,13 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
             <div>
               <span class="font-mono text-xs" style="color: var(--accent);">Sous-partie I.A • 1 min 00</span>
-              <h4 class="font-serif text-2xl t-primary mt-0.5">A. Le criblage virtuel et la modélisation mathématique</h4>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">A. Le criblage virtuel et la modélisation dans l'espace</h4>
             </div>
             <button onclick="speakBlock('s1-1a-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
           </div>
           <div id="s1-1a-speech" class="oral-speech space-y-4 spoken-only">
-            <p>« Pour comprendre l'apport du numérique, il faut d'abord saisir la nature biologique du problème. Un médicament agit généralement comme une clé qui vient se fixer sur une serrure biologique : une protéine cible impliquée dans une maladie. Pour qu'une molécule soit active, elle doit posséder des caractéristiques physico-chimiques très précises : une certaine masse moléculaire, une solubilité adaptée ou encore une charge électrique compatible avec la cible.</p>
-            <p>Plutôt que de synthétiser des milliers de molécules en laboratoire, les chercheurs pratiquent le criblage virtuel. Mathématiquement, on traduit chaque molécule en un objet géométrique. Si l'on retient deux critères principaux — par exemple sa masse en abscisse et sa charge en ordonnée — chaque molécule devient un point $M(x_1 ; x_2)$ dans un plan muni d'un repère orthonormé. Les molécules déjà connues pour être actives forment un premier nuage de points, et les molécules inactives forment un second nuage. L'objectif est alors purement géométrique : tracer une frontière qui sépare ces deux groupes. »</p>
+            <p>« Pour comprendre l'apport du numérique, il faut d'abord saisir la nature biologique du problème. Un médicament agit généralement comme une clé qui vient se fixer sur une serrure biologique : une protéine cible impliquée dans une maladie. Pour qu'une molécule soit active, elle doit posséder des caractéristiques physico-chimiques très précises : une certaine masse moléculaire, une charge électrique compatible et une bonne solubilité.</p>
+            <p>Plutôt que de synthétiser des milliers de molécules en laboratoire, les chercheurs pratiquent le criblage virtuel. Mathématiquement, on traduit chaque molécule en un objet géométrique. En retenant trois critères principaux — masse en $x_1$, charge en $x_2$ et solubilité en $x_3$ — chaque molécule devient un point $M(x_1 ; x_2 ; x_3)$ dans un <strong>espace 3D</strong> muni d'un repère orthonormé. Les molécules actives forment un premier nuage de points, et les inactives un second. L'objectif devient purement géométrique : trouver un <strong>plan séparateur</strong> $\mathcal{P}$ qui coupe l'espace en deux demi-espaces. »</p>
           </div>
         </article>
 
@@ -517,44 +501,44 @@
         <article id="s1-1b" class="glass-card p-6 sm:p-8 scroll-mt-24">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
             <div>
-              <span class="font-mono text-xs" style="color: var(--accent);">Sous-partie I.B • Démonstration • 1 min 30</span>
-              <h4 class="font-serif text-2xl t-primary mt-0.5">B. La séparation par le produit scalaire</h4>
+              <span class="font-mono text-xs" style="color: var(--accent);">Sous-partie I.B • Démonstration 3D • 1 min 30</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">B. La séparation par un plan et le produit scalaire dans l'espace</h4>
             </div>
             <button onclick="speakBlock('s1-1b-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
           </div>
 
           <div id="s1-1b-speech" class="space-y-4">
-            <p class="oral-speech spoken-only">« Comment l'ordinateur sait-il de quel côté de la frontière se trouve une nouvelle molécule candidate ? Grâce au produit scalaire.</p>
+            <p class="oral-speech spoken-only">« Comment l'ordinateur sait-il de quel côté du plan se trouve une nouvelle molécule candidate ? Grâce au produit scalaire dans l'espace, un outil central du programme de Terminale.</p>
 
             <div id="proof-s1-1b" class="math-proof-box">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b" style="border-color: var(--border);">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Démonstration Mathématique — Support Tableau</span>
-                <button onclick="openBoardModal('Séparation géométrique par le produit scalaire', 'proof-s1-1b-body')" class="btn-subtle px-2.5 py-1 text-xs font-mono rounded-full cursor-pointer">⛶ Plein écran</button>
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Démonstration Mathématique 3D — Support Tableau</span>
+                <button onclick="openBoardModal('Séparation dans l\'espace 3D par le produit scalaire', 'proof-s1-1b-body')" class="btn-subtle px-2.5 py-1 text-xs font-mono rounded-full cursor-pointer">⛶ Plein écran</button>
               </div>
               <div id="proof-s1-1b-body" class="space-y-3 text-[15.5px] leading-relaxed t-primary">
-                <p><strong>1. Équation de la droite frontière :</strong> On cherche une droite $\mathcal{D}$ d'équation cartésienne :</p>
-                $$ax_1 + bx_2 + c = 0$$
-                <p>D'après le cours de géométrie repérée, le vecteur $\vec{n}\begin{pmatrix} a \\ b \end{pmatrix}$ est un vecteur normal à cette droite, c'est-à-dire orthogonal à sa direction.</p>
-                <p><strong>2. Expression analytique avec un point $A \in \mathcal{D}$ :</strong> Soit $A(x_A ; y_A)$ un point fixé appartenant à la droite $\mathcal{D}$. Puisque $A$ est sur la droite, ses coordonnées vérifient $ax_A + by_A + c = 0$, soit $c = -ax_A - by_A$.</p>
-                <p><strong>3. Calcul du produit scalaire :</strong> Pour une molécule représentée par $M(x_1 ; x_2)$, le produit scalaire entre $\vec{n}$ et $\vec{AM}\begin{pmatrix} x_1 - x_A \\ x_2 - y_A \end{pmatrix}$ vaut :</p>
-                $$\vec{n} \cdot \vec{AM} = a(x_1 - x_A) + b(x_2 - y_A) = ax_1 + bx_2 - ax_A - by_A = ax_1 + bx_2 + c$$
+                <p><strong>1. Équation cartésienne du plan frontière :</strong> On cherche un plan $\mathcal{P}$ de l'espace d'équation cartésienne :</p>
+                $$ax_1 + bx_2 + cx_3 + d = 0$$
+                <p>D'après le cours de géométrie dans l'espace, le vecteur $\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}$ est un vecteur normal à ce plan, c'est-à-dire orthogonal à toute droite de $\mathcal{P}$.</p>
+                <p><strong>2. Expression avec un point $A \in \mathcal{P}$ :</strong> Soit $A(x_A ; y_A ; z_A)$ un point fixé appartenant au plan $\mathcal{P}$. Ses coordonnées vérifient $ax_A + by_A + cz_A + d = 0$, soit $d = -ax_A - by_A - cz_A$.</p>
+                <p><strong>3. Calcul du produit scalaire dans l'espace :</strong> Pour une molécule $M(x_1 ; x_2 ; x_3)$, le produit scalaire entre $\vec{n}$ et $\vec{AM}\begin{pmatrix} x_1 - x_A \\ x_2 - y_A \\ x_3 - z_A \end{pmatrix}$ vaut :</p>
+                $$\vec{n} \cdot \vec{AM} = a(x_1 - x_A) + b(x_2 - y_A) + c(x_3 - z_A) = ax_1 + bx_2 + cx_3 + d$$
               </div>
             </div>
 
             <div class="oral-speech space-y-3 spoken-only">
-              <p>Ce résultat est fondamental : le signe du produit scalaire $\vec{n} \cdot \vec{AM}$ ne dépend pas du choix du point $A$, mais uniquement de la position de $M$ par rapport à la droite.</p>
+              <p>Ce résultat est fondamental : le signe du produit scalaire $\vec{n} \cdot \vec{AM}$ indique immédiatement dans quel demi-espace se situe la molécule $M$.</p>
               <ul class="list-disc pl-6 space-y-1.5">
-                <li>Si $ax_1 + bx_2 + c > 0$, alors $\vec{n} \cdot \vec{AM} > 0$ : l'angle entre $\vec{n}$ et $\vec{AM}$ est aigu. On classe la molécule comme <strong>active</strong> et on la conserve.</li>
-                <li>Si $ax_1 + bx_2 + c < 0$, le produit scalaire est négatif : la molécule est jugée <strong>inactive</strong> et éliminée.</li>
+                <li>Si $ax_1 + bx_2 + cx_3 + d > 0$, alors $\vec{n} \cdot \vec{AM} > 0$ : la molécule est du côté pointé par $\vec{n}$, on la classe comme <strong>active</strong>.</li>
+                <li>Si $ax_1 + bx_2 + cx_3 + d < 0$, le produit scalaire est négatif : la molécule est jugée <strong>inactive</strong> et éliminée.</li>
               </ul>
-              <p>C'est sur ce principe géométrique que reposent les algorithmes <strong>SVM</strong> (<em>Séparateurs à Vaste Marge</em>), qui cherchent la droite maximisant la distance entre les molécules actives et inactives. »</p>
+              <p>C'est sur ce principe que reposent les algorithmes <strong>SVM</strong> (<em>Séparateurs à Vaste Marge</em>), qui généralisent même ce plan à des hyperplans en dimension $n$. »</p>
             </div>
           </div>
         </article>
 
         <!-- EN-TÊTE PARTIE II -->
         <div class="section-divider flex items-center justify-between px-5 py-3.5 rounded-2xl">
-          <h3 class="font-serif text-2xl t-primary">II. La traduction algorithmique : le Perceptron et Python</h3>
+          <h3 class="font-serif text-2xl t-primary">II. La traduction algorithmique : le Perceptron 3D et Python</h3>
           <span class="font-mono text-xs font-semibold" style="color: var(--accent);">2 min 30</span>
         </div>
 
@@ -562,105 +546,108 @@
         <article id="s1-2a" class="glass-card p-6 sm:p-8 scroll-mt-24">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
             <div>
-              <span class="font-mono text-xs" style="color: var(--accent);">Sous-partie II.A • Démonstration • 1 min 30</span>
-              <h4 class="font-serif text-2xl t-primary mt-0.5">A. L'apprentissage automatique par le Perceptron</h4>
+              <span class="font-mono text-xs" style="color: var(--accent);">Sous-partie II.A • Démonstration 3D • 1 min 30</span>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">A. L'apprentissage automatique par le Perceptron 3D</h4>
             </div>
             <button onclick="speakBlock('s1-2a-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
           </div>
 
           <div id="s1-2a-speech" class="space-y-4">
             <div class="oral-speech space-y-4 spoken-only">
-              <p>« Comment l'ordinateur détermine-t-il tout seul les bons coefficients $a$, $b$ et $c$ de cette droite ? C'est le principe de l'apprentissage supervisé, illustré par l'algorithme du <strong>Perceptron</strong>.</p>
-              <p>On renomme les coefficients : $a$ et $b$ deviennent les <strong>poids</strong> $w_1, w_2$, et $c$ devient le <strong>biais</strong> $b$. On définit la fonction de décision $f(x_1, x_2) = w_1 x_1 + w_2 x_2 + b$. Au départ, tout est initialisé à zéro. On présente des molécules déjà connues ($y_{\text{vrai}} = 1$ si active, $0$ sinon), on prédit $y_{\text{prédit}} = 1$ si $f > 0$ (sinon $0$), et on calcule l'erreur $e = y_{\text{vrai}} - y_{\text{prédit}}$.</p>
+              <p>« Comment l'ordinateur détermine-t-il tout seul les bons coefficients $a, b, c$ et $d$ de ce plan ? C'est le principe de l'apprentissage supervisé, illustré par le <strong>Perceptron</strong>.</p>
+              <p>On renomme les coefficients : $a, b, c$ deviennent les <strong>poids</strong> $w_1, w_2, w_3$, et $d$ devient le <strong>biais</strong> $b$. On définit $f(x_1, x_2, x_3) = w_1 x_1 + w_2 x_2 + w_3 x_3 + b$. On prédit $y_{\text{prédit}} = 1$ si $f > 0$ (sinon $0$), et on calcule l'erreur $e = y_{\text{vrai}} - y_{\text{prédit}}$.</p>
             </div>
 
             <div id="proof-s1-2a" class="math-proof-box">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b" style="border-color: var(--border);">
-                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Démonstration Mathématique — Support Tableau</span>
-                <button onclick="openBoardModal('Règle de mise à jour du Perceptron', 'proof-s1-2a-body')" class="btn-subtle px-2.5 py-1 text-xs font-mono rounded-full cursor-pointer">⛶ Plein écran</button>
+                <span class="font-mono text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Démonstration Mathématique 3D — Support Tableau</span>
+                <button onclick="openBoardModal('Règle de mise à jour du Perceptron 3D', 'proof-s1-2a-body')" class="btn-subtle px-2.5 py-1 text-xs font-mono rounded-full cursor-pointer">⛶ Plein écran</button>
               </div>
               <div id="proof-s1-2a-body" class="space-y-3 text-[15.5px] leading-relaxed t-primary">
                 <p><strong>1. Règle d'actualisation :</strong> Avec un pas d'apprentissage $\eta > 0$ (par exemple $\eta = 0{,}1$) :</p>
-                $$w_1 \leftarrow w_1 + \eta \cdot e \cdot x_1 \quad ; \quad w_2 \leftarrow w_2 + \eta \cdot e \cdot x_2 \quad ; \quad b \leftarrow b + \eta \cdot e$$
+                $$w_i \leftarrow w_i + \eta \cdot e \cdot x_i \quad (i \in \{1, 2, 3\}) \qquad ; \qquad b \leftarrow b + \eta \cdot e$$
                 <p><strong>2. Vérification algébrique du sens de correction :</strong> Après mise à jour, la nouvelle valeur pour ce même point devient :</p>
-                $$f_{\text{nouveau}}(x_1, x_2) = (w_1 + \eta e x_1)x_1 + (w_2 + \eta e x_2)x_2 + (b + \eta e) = f_{\text{ancien}}(x_1, x_2) + \eta e (x_1^2 + x_2^2 + 1)$$
-                <p><strong>3. Conclusion :</strong> Comme $\eta > 0$ et $x_1^2 + x_2^2 + 1 > 0$, la variation $\Delta f$ a exactement le signe de l'erreur $e$. La droite pivote automatiquement pour corriger son erreur.</p>
+                $$f_{\text{nouveau}}(x_1, x_2, x_3) = f_{\text{ancien}}(x_1, x_2, x_3) + \eta e \left(x_1^2 + x_2^2 + x_3^2 + 1\right)$$
+                <p><strong>3. Conclusion :</strong> Comme $\eta > 0$ et $x_1^2 + x_2^2 + x_3^2 + 1 > 0$, la variation $\Delta f$ a exactement le signe de l'erreur $e$. Le plan pivote automatiquement dans l'espace 3D pour corriger son erreur.</p>
               </div>
             </div>
             <p class="oral-speech spoken-only">»</p>
           </div>
         </article>
 
-        <!-- II.B + LABO 1 -->
+        <!-- II.B + LABO 1 (3D) -->
         <article id="s1-2b" class="glass-card p-6 sm:p-8 scroll-mt-24">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
             <div>
               <span class="font-mono text-xs" style="color: var(--accent);">Sous-partie II.B • 1 min 00</span>
-              <h4 class="font-serif text-2xl t-primary mt-0.5">B. La traduction en langage Python</h4>
+              <h4 class="font-serif text-2xl t-primary mt-0.5">B. La traduction en langage Python (Espace 3D)</h4>
             </div>
             <button onclick="speakBlock('s1-2b-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
           </div>
 
           <div id="s1-2b-speech" class="oral-speech space-y-4 spoken-only">
-            <p>« Sur le plan informatique, cette démonstration se traduit en une dizaine de lignes de Python. Une boucle externe répète l'entraînement sur 100 époques, et une boucle interne parcourt chaque molécule pour calculer <code>f</code>, prédire la classe, évaluer l'erreur <code>e</code> et actualiser <code>w1</code>, <code>w2</code> et <code>b</code>. En quelques millisecondes, le programme converge vers une droite séparatrice opérationnelle. »</p>
+            <p>« Sur le plan informatique, cette démonstration 3D se traduit en une dizaine de lignes de Python. Une boucle parcourt les molécules $(x_1, x_2, x_3)$, calcule <code>f</code>, évalue l'erreur <code>e</code> et ajuste les trois poids <code>w1</code>, <code>w2</code>, <code>w3</code> ainsi que le biais <code>b</code>. En quelques millisecondes, le plan séparateur converge dans l'espace. »</p>
           </div>
 
-          <!-- LABORATOIRE INTERACTIF 1 -->
+          <!-- LABORATOIRE INTERACTIF 1 (3D) -->
           <div class="lab-card">
             <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-4 border-b" style="border-color: var(--border);">
               <div>
-                <span class="px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider rounded-full" style="background-color: var(--accent); color: var(--accent-contrast);">Labo 01</span>
-                <h5 class="font-serif text-xl t-primary mt-1">Simulateur du Perceptron &amp; Produit Scalaire</h5>
+                <span class="px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider rounded-full" style="background-color: var(--accent); color: var(--accent-contrast);">Labo 01 • 3D</span>
+                <h5 class="font-serif text-xl t-primary mt-1">Simulateur 3D du Perceptron &amp; Plan Séparateur</h5>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <button onclick="perceptronStep()" class="px-3 py-1.5 text-xs font-semibold rounded-full cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">1 époque</button>
                 <button onclick="perceptronTrain100()" class="px-3 py-1.5 text-xs font-semibold rounded-full cursor-pointer" style="background-color: var(--gold); color: #10241c;">100 époques</button>
+                <button onclick="randomizeTestPoint3D()" class="btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🎲 Molécule test</button>
                 <button onclick="perceptronReset()" class="btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">↺ Reset</button>
               </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
               <div class="lg:col-span-7">
-                <canvas id="canvas-perceptron" height="310" class="cursor-crosshair"></canvas>
+                <canvas id="canvas-perceptron" height="340" class="cursor-grab active:cursor-grabbing"></canvas>
                 <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono t-muted mt-2">
                   <div class="flex items-center gap-3">
                     <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--accent);"></span> Actives ($y=1$)</span>
                     <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--rose);"></span> Inactives ($y=0$)</span>
-                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--gold);"></span> $\vec{n}$</span>
+                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--gold);"></span> Test $M$ &amp; $\vec{n}$</span>
                   </div>
-                  <span>Cliquez pour tester $M(x_1, x_2)$</span>
+                  <span>Glisser pour tourner en 3D ↻</span>
                 </div>
               </div>
 
               <div class="lg:col-span-5 space-y-3 text-xs">
                 <div class="p-3.5 rounded-2xl space-y-2.5" style="background-color: var(--glass-strong); border: 1px solid var(--border);">
                   <div class="flex items-center justify-between font-mono font-semibold">
-                    <span>Paramètres en direct</span>
+                    <span>Plan $\mathcal{P}$ en direct</span>
                     <span id="perc-epoch" style="color: var(--accent);">Époque : 0</span>
                   </div>
-                  <div class="grid grid-cols-3 gap-2 font-mono text-center">
-                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">w₁</div><div id="perc-w1" class="font-bold text-sm">0.00</div></div>
-                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">w₂</div><div id="perc-w2" class="font-bold text-sm">0.00</div></div>
-                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">b</div><div id="perc-b" class="font-bold text-sm">0.00</div></div>
+                  <div class="grid grid-cols-4 gap-1.5 font-mono text-center">
+                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">w₁</div><div id="perc-w1" class="font-bold text-xs">0.00</div></div>
+                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">w₂</div><div id="perc-w2" class="font-bold text-xs">0.00</div></div>
+                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">w₃</div><div id="perc-w3" class="font-bold text-xs">0.00</div></div>
+                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">b</div><div id="perc-b" class="font-bold text-xs">0.00</div></div>
                   </div>
                   <div id="perc-test-result" class="p-2.5 rounded-xl font-mono text-[11px]" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-                    Cliquez sur le repère pour tester une molécule.
+                    Lancez l'entraînement pour orienter le plan 3D.
                   </div>
                 </div>
 
                 <div class="rounded-2xl p-3.5" style="background-color: var(--code-bg); color: var(--code-text); border: 1px solid var(--border);">
                   <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
-                    <span class="font-mono text-[11px] opacity-65">perceptron.py</span>
+                    <span class="font-mono text-[11px] opacity-65">perceptron_3d.py</span>
                     <button onclick="copyPythonCode()" class="px-2.5 py-0.5 text-[10.5px] font-mono rounded-full bg-white/10 hover:bg-white/20 cursor-pointer">Copier</button>
                   </div>
-                  <pre id="python-snippet" class="font-mono text-[11px] leading-relaxed overflow-x-auto">w1, w2, b, eta = 0.0, 0.0, 0.0, 0.1
+                  <pre id="python-snippet" class="font-mono text-[11px] leading-relaxed overflow-x-auto">w1, w2, w3, b, eta = 0.0, 0.0, 0.0, 0.0, 0.1
 for epoque in range(100):
-    for (x1, x2), y_vrai in donnees:
-        f = w1 * x1 + w2 * x2 + b
+    for (x1, x2, x3), y_vrai in donnees:
+        f = w1*x1 + w2*x2 + w3*x3 + b
         y_pred = 1 if f > 0 else 0
         e = y_vrai - y_pred
         w1 += eta * e * x1
         w2 += eta * e * x2
+        w3 += eta * e * x3
         b  += eta * e</pre>
                 </div>
               </div>
@@ -806,7 +793,7 @@ for epoque in range(100):
             <button onclick="speakBlock('s1-concl-speech')" class="spoken-only btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🔊 Écouter</button>
           </div>
           <div id="s1-concl-speech" class="oral-speech space-y-4 spoken-only">
-            <p>« Pour conclure, l'informatique et les mathématiques accompagnent le médicament à chaque étape : produit scalaire et Perceptron en amont pour trier les molécules ; exponentielle, logarithme et suites arithmético-géométriques en aval pour personnaliser la posologie.</p>
+            <p>« Pour conclure, l'informatique et les mathématiques accompagnent le médicament à chaque étape : produit scalaire dans l'espace 3D et Perceptron en amont pour trier les molécules ; exponentielle, logarithme et suites arithmético-géométriques en aval pour personnaliser la posologie.</p>
             <p>Cette synergie ouvre aujourd'hui la voie aux « jumeaux numériques » capables de simuler la réponse d'un patient avant même la première prise. Je vous remercie de votre attention et suis à votre disposition pour vos questions. »</p>
           </div>
         </article>
@@ -814,7 +801,7 @@ for epoque in range(100):
       </div>
     </section>
     <!-- === FIN PARTIE 1 : COLLE LA PARTIE 2 JUSTE EN DESSOUS === -->
-<!-- =================================================================== -->
+    <!-- =================================================================== -->
     <!-- ONGLET 2 : SUJET 2 — LA STRUCTURE DE L'INTELLIGENCE D'UNE IA        -->
     <!-- =================================================================== -->
     <section id="view-sujet2" class="hidden grid-cols-1 lg:grid-cols-12 gap-7 items-start">
@@ -1154,7 +1141,7 @@ for epoque in range(100):
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
           <div class="p-4 rounded-2xl space-y-1.5" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-            <div class="font-mono text-xs font-bold" style="color: var(--accent);">1. [Sujet 1] Molécules non linéairement séparables ?</div>
+            <div class="font-mono text-xs font-bold" style="color: var(--accent);">1. [Sujet 1] Molécules non séparables par un plan 3D ?</div>
             <p class="t-secondary leading-relaxed">Le Perceptron simple ne converge pas. On utilise l'astuce du noyau (<em>Kernel Trick</em> des SVM) pour projeter les points en dimension supérieure, ou un réseau multicouche non linéaire.</p>
           </div>
           <div class="p-4 rounded-2xl space-y-1.5" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
@@ -1177,13 +1164,13 @@ for epoque in range(100):
 
   <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
     <div class="glass-card rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono t-muted">
-      <span>Grand Oral Terminale • Maths / NSI</span>
+      <span>Grand Oral Terminale • Maths / NSI (3D)</span>
       <span>Neo-Kyoto × Solarpunk Studio</span>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- SCRIPTS JAVASCRIPT (6 LABORATOIRES + CHRONO + TTS + THÈME)            -->
+  <!-- SCRIPTS JAVASCRIPT (PERCEPTRON 3D + 5 LABOS + CHRONO + TTS + THÈME)   -->
   <!-- ===================================================================== -->
   <script>
     const rootEl = document.documentElement;
@@ -1197,7 +1184,7 @@ for epoque in range(100):
           throwOnError: false
         });
       }
-      initPerceptronLab();
+      initPerceptronLab3D();
       updatePharmaLab();
       updatePosologyLab();
       updateSigmoidLab();
@@ -1207,7 +1194,7 @@ for epoque in range(100):
     });
 
     window.addEventListener("resize", () => {
-      drawPerceptronCanvas(); updatePharmaLab(); updatePosologyLab(); updateSigmoidLab(); drawGradientCanvas();
+      drawPerceptron3D(); updatePharmaLab(); updatePosologyLab(); updateSigmoidLab(); drawGradientCanvas();
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") forceCloseBoardModal(); });
 
@@ -1217,7 +1204,7 @@ for epoque in range(100):
       rootEl.setAttribute("data-theme", next);
       document.getElementById("theme-icon").textContent = next === "day" ? "☀️" : "🌙";
       document.getElementById("theme-label").textContent = next === "day" ? "Jour" : "Nuit";
-      drawPerceptronCanvas(); updatePharmaLab(); updatePosologyLab(); updateSigmoidLab(); drawGradientCanvas();
+      drawPerceptron3D(); updatePharmaLab(); updatePosologyLab(); updateSigmoidLab(); drawGradientCanvas();
     }
 
     // Onglets
@@ -1240,7 +1227,7 @@ for epoque in range(100):
       });
       document.getElementById("tts-controls").classList.toggle("hidden", tabName === "readme");
       setTimeout(() => {
-        if (tabName === "sujet1") { drawPerceptronCanvas(); updatePharmaLab(); updatePosologyLab(); }
+        if (tabName === "sujet1") { drawPerceptron3D(); updatePharmaLab(); updatePosologyLab(); }
         else if (tabName === "sujet2") { updateSigmoidLab(); drawGradientCanvas(); }
       }, 30);
     }
@@ -1345,74 +1332,161 @@ for epoque in range(100):
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => { t.classList.add("translate-y-2", "opacity-0"); setTimeout(() => t.classList.add("hidden"), 300); }, 2500);
     }
-    function copyPythonCode() { navigator.clipboard?.writeText(document.getElementById("python-snippet").innerText); showToast("Code Python copié !"); }
-    function copyReadme() { navigator.clipboard?.writeText("# Grand Oral — Maths, Informatique & IA\nSupport autonome prêt pour GitHub Pages."); showToast("README.md copié !"); }
+    function copyPythonCode() { navigator.clipboard?.writeText(document.getElementById("python-snippet").innerText); showToast("Code Python 3D copié !"); }
+    function copyReadme() { navigator.clipboard?.writeText("# Grand Oral — Maths, Informatique & IA (3D)\nSupport autonome prêt pour GitHub Pages."); showToast("README.md copié !"); }
     function downloadSourceHTML() {
       const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob), a = document.createElement("a");
-      a.href = url; a.download = "index.html"; a.click(); URL.revokeObjectURL(url);
-      showToast("index.html téléchargé !");
+      a.href = url; a.download = "ai-in-bioinfo.html"; a.click(); URL.revokeObjectURL(url);
+      showToast("ai-in-bioinfo.html téléchargé !");
     }
 
-    // LABO 1 : PERCEPTRON
-    const moleculesData = [
-      { x1: -1.6, x2: 1.5, label: 1 }, { x1: -1.1, x2: 1.9, label: 1 }, { x1: -0.4, x2: 1.3, label: 1 },
-      { x1: 0.3, x2: 1.7, label: 1 },  { x1: 1.0, x2: 1.4, label: 1 },  { x1: -0.9, x2: 0.6, label: 1 },
-      { x1: -1.5, x2: -0.8, label: 0 },{ x1: -0.7, x2: -1.4, label: 0 },{ x1: 0.2, x2: -0.9, label: 0 },
-      { x1: 0.9, x2: -0.4, label: 0 }, { x1: 1.5, x2: -1.2, label: 0 }, { x1: 1.4, x2: 0.3, label: 0 }
+    // ===================================================================== //
+    // LABO 1 : PERCEPTRON 3D & PLAN SÉPARATEUR DANS L'ESPACE                //
+    // ===================================================================== //
+    const molecules3D = [
+      { x1:  1.3, x2:  1.2, x3:  0.8, label: 1 }, { x1:  0.9, x2:  1.6, x3:  0.3, label: 1 },
+      { x1:  0.6, x2:  0.8, x3:  1.5, label: 1 }, { x1:  1.5, x2:  0.4, x3:  1.1, label: 1 },
+      { x1:  0.3, x2:  1.3, x3:  1.2, label: 1 }, { x1:  1.1, x2:  0.9, x3:  1.3, label: 1 },
+      { x1: -1.3, x2: -1.1, x3: -0.7, label: 0 }, { x1: -1.0, x2: -1.5, x3: -0.4, label: 0 },
+      { x1: -0.6, x2: -0.9, x3: -1.4, label: 0 }, { x1: -1.5, x2: -0.3, x3: -1.0, label: 0 },
+      { x1: -0.4, x2: -1.2, x3: -1.1, label: 0 }, { x1: -0.9, x2: -0.7, x3: -0.9, label: 0 }
     ];
-    let percW1 = 0, percW2 = 0, percB = 0, percEpochs = 0, testPoint = { x1: 0.5, x2: 0.8 };
+    let percW1 = 0, percW2 = 0, percW3 = 0, percB = 0, percEpochs = 0;
+    let testPoint3D = { x1: 0.7, x2: 0.9, x3: 0.6 };
+    let rotY3D = 0.62, rotX3D = 0.42, isDrag3D = false, lastX3D = 0, lastY3D = 0;
 
-    function initPerceptronLab() {
+    function initPerceptronLab3D() {
       const c = document.getElementById("canvas-perceptron");
-      c.addEventListener("click", (e) => {
-        const r = c.getBoundingClientRect();
-        testPoint = { x1: Number((((e.clientX - r.left) / r.width) * 4.4 - 2.2).toFixed(2)), x2: Number((2.2 - ((e.clientY - r.top) / r.height) * 4.4).toFixed(2)) };
-        updatePerceptronUI(); drawPerceptronCanvas();
+      if (!c) return;
+      c.addEventListener("mousedown", e => { isDrag3D = true; lastX3D = e.clientX; lastY3D = e.clientY; });
+      window.addEventListener("mouseup", () => { isDrag3D = false; });
+      window.addEventListener("mousemove", e => {
+        if (!isDrag3D) return;
+        rotY3D += (e.clientX - lastX3D) * 0.01;
+        rotX3D = Math.max(-1.3, Math.min(1.3, rotX3D + (e.clientY - lastY3D) * 0.01));
+        lastX3D = e.clientX; lastY3D = e.clientY;
+        drawPerceptron3D();
       });
+      c.addEventListener("touchstart", e => { isDrag3D = true; lastX3D = e.touches[0].clientX; lastY3D = e.touches[0].clientY; }, { passive: true });
+      window.addEventListener("touchend", () => { isDrag3D = false; });
+      c.addEventListener("touchmove", e => {
+        if (!isDrag3D) return;
+        rotY3D += (e.touches[0].clientX - lastX3D) * 0.01;
+        rotX3D = Math.max(-1.3, Math.min(1.3, rotX3D + (e.touches[0].clientY - lastY3D) * 0.01));
+        lastX3D = e.touches[0].clientX; lastY3D = e.touches[0].clientY;
+        drawPerceptron3D();
+      }, { passive: true });
       perceptronReset();
     }
+
     function perceptronStep() {
-      for (const m of moleculesData) {
-        const f = percW1 * m.x1 + percW2 * m.x2 + percB, e = m.label - (f > 0 ? 1 : 0);
-        percW1 += 0.1 * e * m.x1; percW2 += 0.1 * e * m.x2; percB += 0.1 * e;
+      for (const m of molecules3D) {
+        const f = percW1 * m.x1 + percW2 * m.x2 + percW3 * m.x3 + percB;
+        const e = m.label - (f > 0 ? 1 : 0);
+        percW1 += 0.1 * e * m.x1; percW2 += 0.1 * e * m.x2; percW3 += 0.1 * e * m.x3; percB += 0.1 * e;
       }
-      percEpochs++; updatePerceptronUI(); drawPerceptronCanvas();
+      percEpochs++; updatePerceptronUI(); drawPerceptron3D();
     }
-    function perceptronTrain100() { for (let i = 0; i < 100; i++) perceptronStep(); showToast("Perceptron entraîné (100 époques)"); }
-    function perceptronReset() { percW1 = percW2 = percB = percEpochs = 0; updatePerceptronUI(); drawPerceptronCanvas(); }
+    function perceptronTrain100() { for (let i = 0; i < 100; i++) perceptronStep(); showToast("Perceptron 3D entraîné (100 époques)"); }
+    function perceptronReset() { percW1 = percW2 = percW3 = percB = percEpochs = 0; updatePerceptronUI(); drawPerceptron3D(); }
+    function randomizeTestPoint3D() {
+      const rnd = () => Number(((Math.random() * 3.0) - 1.5).toFixed(1));
+      testPoint3D = { x1: rnd(), x2: rnd(), x3: rnd() };
+      updatePerceptronUI(); drawPerceptron3D();
+    }
+
     function updatePerceptronUI() {
       document.getElementById("perc-epoch").textContent = `Époque : ${percEpochs}`;
       document.getElementById("perc-w1").textContent = percW1.toFixed(2);
       document.getElementById("perc-w2").textContent = percW2.toFixed(2);
+      document.getElementById("perc-w3").textContent = percW3.toFixed(2);
       document.getElementById("perc-b").textContent = percB.toFixed(2);
-      const dot = percW1 * testPoint.x1 + percW2 * testPoint.x2 + percB, box = document.getElementById("perc-test-result");
-      if (percW1 === 0 && percW2 === 0 && percB === 0) box.innerHTML = `M(${testPoint.x1}; ${testPoint.x2}) — Lancez l'entraînement.`;
-      else box.innerHTML = `M(${testPoint.x1}; ${testPoint.x2}) → <strong>${dot > 0 ? "+" : ""}${dot.toFixed(2)}</strong> : <strong style="color:${dot > 0 ? 'var(--accent)' : 'var(--rose)'}">${dot > 0 ? "ACTIVE" : "INACTIVE"}</strong>`;
+      const dot = percW1 * testPoint3D.x1 + percW2 * testPoint3D.x2 + percW3 * testPoint3D.x3 + percB;
+      const box = document.getElementById("perc-test-result");
+      if (percW1 === 0 && percW2 === 0 && percW3 === 0 && percB === 0) {
+        box.innerHTML = `M(${testPoint3D.x1}; ${testPoint3D.x2}; ${testPoint3D.x3}) — Lancez l'entraînement.`;
+      } else {
+        box.innerHTML = `M(${testPoint3D.x1}; ${testPoint3D.x2}; ${testPoint3D.x3}) → <strong>${dot > 0 ? "+" : ""}${dot.toFixed(2)}</strong> : <strong style="color:${dot > 0 ? 'var(--accent)' : 'var(--rose)'}">${dot > 0 ? "ACTIVE" : "INACTIVE"}</strong>`;
+      }
     }
-    function drawPerceptronCanvas() {
+
+    function drawPerceptron3D() {
       const c = document.getElementById("canvas-perceptron"); if (!c) return;
       const dpr = window.devicePixelRatio || 1, r = c.getBoundingClientRect(); if (!r.width) return;
-      c.width = r.width * dpr; c.height = 310 * dpr;
-      const ctx = c.getContext("2d"); ctx.scale(dpr, dpr);
-      const W = r.width, H = 310, toX = x => ((x + 2.2) / 4.4) * W, toY = y => ((2.2 - y) / 4.4) * H;
+      const W = r.width, H = 340;
+      c.width = W * dpr; c.height = H * dpr;
+      const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = isNight() ? "rgba(74,222,168,0.12)" : "rgba(20,122,86,0.10)"; ctx.lineWidth = 1;
-      for (let g = -2; g <= 2; g += 0.5) { ctx.beginPath(); ctx.moveTo(toX(g), 0); ctx.lineTo(toX(g), H); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, toY(g)); ctx.lineTo(W, toY(g)); ctx.stroke(); }
-      ctx.strokeStyle = getVar("--text-muted"); ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(0, toY(0)); ctx.lineTo(W, toY(0)); ctx.moveTo(toX(0), 0); ctx.lineTo(toX(0), H); ctx.stroke();
-      if (Math.abs(percW1) > 1e-4 || Math.abs(percW2) > 1e-4) {
-        ctx.strokeStyle = getVar("--cyan"); ctx.lineWidth = 2.4; ctx.beginPath();
-        if (Math.abs(percW2) > Math.abs(percW1)) { ctx.moveTo(toX(-2.2), toY(-(percW1 * -2.2 + percB) / percW2)); ctx.lineTo(toX(2.2), toY(-(percW1 * 2.2 + percB) / percW2)); }
-        else { ctx.moveTo(toX(-(percW2 * -2.2 + percB) / percW1), toY(-2.2)); ctx.lineTo(toX(-(percW2 * 2.2 + percB) / percW1), toY(2.2)); }
+
+      function project(x, y, z) {
+        const x1 = x * Math.cos(rotY3D) - z * Math.sin(rotY3D);
+        const z1 = x * Math.sin(rotY3D) + z * Math.cos(rotY3D);
+        const y2 = y * Math.cos(rotX3D) - z1 * Math.sin(rotX3D);
+        const z2 = y * Math.sin(rotX3D) + z1 * Math.cos(rotX3D);
+        const fov = 340, scale = fov / (fov + z2 * 65 + 250);
+        return { sx: W * 0.5 + x1 * 82 * scale, sy: H * 0.5 - y2 * 82 * scale, depth: z2, scale };
+      }
+
+      function line3D(a, b, color, width = 1.1) {
+        const p1 = project(a.x, a.y, a.z), p2 = project(b.x, b.y, b.z);
+        ctx.strokeStyle = color; ctx.lineWidth = width;
+        ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+      }
+
+      // Axes X, Y, Z
+      const axisCol = isNight() ? "rgba(235,247,242,0.22)" : "rgba(16,36,28,0.20)";
+      line3D({ x: -2.1, y: 0, z: 0 }, { x: 2.1, y: 0, z: 0 }, axisCol);
+      line3D({ x: 0, y: -2.1, z: 0 }, { x: 0, y: 2.1, z: 0 }, axisCol);
+      line3D({ x: 0, y: 0, z: -2.1 }, { x: 0, y: 0, z: 2.1 }, axisCol);
+      ctx.fillStyle = getVar("--text-muted"); ctx.font = "600 10px JetBrains Mono";
+      [["x₁", 2.25, 0, 0], ["x₂", 0, 2.25, 0], ["x₃", 0, 0, 2.25]].forEach(([lbl, x, y, z]) => {
+        const p = project(x, y, z); ctx.fillText(lbl, p.sx - 6, p.sy + 3);
+      });
+
+      // Plan séparateur 3D + vecteur normal n(w1, w2, w3)
+      const norm = Math.hypot(percW1, percW2, percW3);
+      if (norm > 1e-4) {
+        const nx = percW1 / norm, ny = percW2 / norm, nz = percW3 / norm;
+        const k = -percB / (percW1 * percW1 + percW2 * percW2 + percW3 * percW3);
+        const px = k * percW1, py = k * percW2, pz = k * percW3;
+        let ux = Math.abs(nx) < 0.9 ? 1 : 0, uy = Math.abs(nx) < 0.9 ? 0 : 1, uz = 0;
+        const dot = ux * nx + uy * ny + uz * nz;
+        ux -= dot * nx; uy -= dot * ny; uz -= dot * nz;
+        const uLen = Math.hypot(ux, uy, uz); ux /= uLen; uy /= uLen; uz /= uLen;
+        const vx = ny * uz - nz * uy, vy = nz * ux - nx * uz, vz = nx * uy - ny * ux;
+        const S = 1.85;
+        const corners = [
+          project(px + S * ( ux + vx), py + S * ( uy + vy), pz + S * ( uz + vz)),
+          project(px + S * (-ux + vx), py + S * (-uy + vy), pz + S * (-uz + vz)),
+          project(px + S * (-ux - vx), py + S * (-uy - vy), pz + S * (-uz - vz)),
+          project(px + S * ( ux - vx), py + S * ( uy - vy), pz + S * ( uz - vz))
+        ];
+        ctx.fillStyle = isNight() ? "rgba(56, 214, 245, 0.16)" : "rgba(14, 138, 168, 0.14)";
+        ctx.strokeStyle = getVar("--cyan"); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(corners[0].sx, corners[0].sy);
+        for (let i = 1; i < 4; i++) ctx.lineTo(corners[i].sx, corners[i].sy);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        // Vecteur normal n
+        line3D({ x: px, y: py, z: pz }, { x: px + nx * 1.25, y: py + ny * 1.25, z: pz + nz * 1.25 }, getVar("--gold"), 2.4);
+        const tip = project(px + nx * 1.38, py + ny * 1.38, pz + nz * 1.38);
+        ctx.fillStyle = getVar("--gold"); ctx.font = "700 11px JetBrains Mono"; ctx.fillText("n", tip.sx + 3, tip.sy);
+      }
+
+      // Tri par profondeur (algorithme du peintre)
+      const pts = [
+        ...molecules3D.map(m => ({ ...project(m.x1, m.x2, m.x3), color: m.label === 1 ? getVar("--accent") : getVar("--rose"), r: 6.2, isTest: false })),
+        { ...project(testPoint3D.x1, testPoint3D.x2, testPoint3D.x3), color: getVar("--gold"), r: 7.8, isTest: true }
+      ].sort((a, b) => b.depth - a.depth);
+
+      for (const p of pts) {
+        ctx.beginPath(); ctx.arc(p.sx, p.sy, p.r * p.scale, 0, Math.PI * 2);
+        ctx.fillStyle = p.color; ctx.fill();
+        ctx.lineWidth = p.isTest ? 2 : 1.2;
+        ctx.strokeStyle = isNight() ? "#05100d" : "#ffffff";
         ctx.stroke();
       }
-      for (const m of moleculesData) {
-        ctx.beginPath(); ctx.arc(toX(m.x1), toY(m.x2), 6, 0, Math.PI * 2);
-        ctx.fillStyle = m.label === 1 ? getVar("--accent") : getVar("--rose"); ctx.fill();
-      }
-      ctx.beginPath(); ctx.arc(toX(testPoint.x1), toY(testPoint.x2), 7.5, 0, Math.PI * 2);
-      ctx.fillStyle = getVar("--gold"); ctx.fill();
     }
 
     // LABO 2 : PHARMACOCINÉTIQUE
