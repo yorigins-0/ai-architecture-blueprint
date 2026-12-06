@@ -278,6 +278,7 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-wider">
+            <a href="https://yorigins-0.github.io/" class="btn-subtle px-2.5 py-0.5 rounded-full">← Portfolio</a>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full"
                   style="background-color: var(--glass-pill); color: var(--accent); border: 1px solid var(--border);">
               <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
@@ -302,7 +303,7 @@
           </button>
           <button onclick="downloadSourceHTML()" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full transition hover:opacity-90 cursor-pointer"
                   style="background-color: var(--accent); color: var(--accent-contrast);">
-            <span>↓ Télécharger index.html</span>
+            <span>↓ Télécharger HTML</span>
           </button>
         </div>
       </div>
@@ -575,7 +576,7 @@
           </div>
         </article>
 
-        <!-- II.B + LABO 1 (3D) -->
+        <!-- II.B + LABO 1 (3D PRO) -->
         <article id="s1-2b" class="glass-card p-6 sm:p-8 scroll-mt-24">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b" style="border-color: var(--border);">
             <div>
@@ -589,52 +590,71 @@
             <p>« Sur le plan informatique, cette démonstration 3D se traduit en une dizaine de lignes de Python. Une boucle parcourt les molécules $(x_1, x_2, x_3)$, calcule <code>f</code>, évalue l'erreur <code>e</code> et ajuste les trois poids <code>w1</code>, <code>w2</code>, <code>w3</code> ainsi que le biais <code>b</code>. En quelques millisecondes, le plan séparateur converge dans l'espace. »</p>
           </div>
 
-          <!-- LABORATOIRE INTERACTIF 1 (3D) -->
-          <div class="lab-card">
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 mb-4 border-b" style="border-color: var(--border);">
+          <!-- LABORATOIRE INTERACTIF 1 (3D PRO) -->
+          <div class="lab-card space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b" style="border-color: var(--border);">
               <div>
-                <span class="px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider rounded-full" style="background-color: var(--accent); color: var(--accent-contrast);">Labo 01 • 3D</span>
-                <h5 class="font-serif text-xl t-primary mt-1">Simulateur 3D du Perceptron &amp; Plan Séparateur</h5>
+                <span class="px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider rounded-full" style="background-color: var(--accent); color: var(--accent-contrast);">Labo 01 • Espace 3D</span>
+                <h5 class="font-serif text-xl sm:text-2xl t-primary mt-1">Simulateur 3D du Perceptron &amp; Plan Séparateur</h5>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button onclick="perceptronStep()" class="px-3 py-1.5 text-xs font-semibold rounded-full cursor-pointer" style="background-color: var(--accent); color: var(--accent-contrast);">1 époque</button>
-                <button onclick="perceptronTrain100()" class="px-3 py-1.5 text-xs font-semibold rounded-full cursor-pointer" style="background-color: var(--gold); color: #10241c;">100 époques</button>
-                <button onclick="randomizeTestPoint3D()" class="btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🎲 Molécule test</button>
-                <button onclick="perceptronReset()" class="btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">↺ Reset</button>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="perceptronStep()" class="px-3 py-1.5 text-xs font-semibold rounded-full cursor-pointer transition hover:opacity-90" style="background-color: var(--accent); color: var(--accent-contrast);">+1 époque</button>
+                <button onclick="perceptronTrain100()" class="px-3 py-1.5 text-xs font-semibold rounded-full cursor-pointer transition hover:opacity-90" style="background-color: var(--gold); color: #10241c;">100 époques</button>
+                <button onclick="randomizeTestPoint3D()" class="btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">🎲 Test</button>
+                <button id="btn-autorot-3d" onclick="toggleAutoRotate3D()" class="btn-subtle px-3 py-1.5 text-xs font-mono rounded-full cursor-pointer">↻ Auto</button>
+                <button onclick="perceptronReset()" class="btn-subtle px-2.5 py-1.5 text-xs font-mono rounded-full cursor-pointer" title="Réinitialiser">↺</button>
               </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-              <div class="lg:col-span-7">
-                <canvas id="canvas-perceptron" height="340" class="cursor-grab active:cursor-grabbing"></canvas>
-                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono t-muted mt-2">
-                  <div class="flex items-center gap-3">
-                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--accent);"></span> Actives ($y=1$)</span>
-                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--rose);"></span> Inactives ($y=0$)</span>
-                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: var(--gold);"></span> Test $M$ &amp; $\vec{n}$</span>
+              <!-- Scène 3D + HUD -->
+              <div class="lg:col-span-7 space-y-2.5">
+                <div class="relative rounded-2xl overflow-hidden border" style="border-color: var(--border-strong);">
+                  <canvas id="canvas-perceptron" height="360" class="cursor-grab active:cursor-grabbing border-0 rounded-none"></canvas>
+
+                  <!-- HUD Équation Cartésienne -->
+                  <div id="perc-eq-hud" class="absolute top-3 left-3 font-mono text-[11px] px-3 py-1.5 rounded-xl backdrop-blur-md pointer-events-none"
+                       style="background-color: var(--glass-strong); border: 1px solid var(--border-strong); color: var(--text-primary);">
+                    Plan P : en attente d'entraînement
                   </div>
-                  <span>Glisser pour tourner en 3D ↻</span>
+
+                  <!-- HUD Caméra -->
+                  <div class="absolute bottom-3 right-3 font-mono text-[10px] px-2.5 py-1 rounded-lg backdrop-blur-md pointer-events-none"
+                       style="background-color: var(--glass-strong); border: 1px solid var(--border); color: var(--text-muted);">
+                    Glisser pour tourner ↻
+                  </div>
+                </div>
+
+                <!-- Légende haute lisibilité -->
+                <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] font-mono t-muted">
+                  <div class="flex flex-wrap items-center gap-3.5">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #10b981;"></span> Active ($y=1$)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #f43f5e;"></span> Inactive ($y=0$)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background: #f59e0b;"></span> Test $M$ &amp; $\vec{n}$</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2 rounded-xs inline-block" style="background: rgba(14, 165, 233, 0.45); border: 1px solid #0ea5e9;"></span> Plan $\mathcal{P}$</span>
+                  </div>
                 </div>
               </div>
 
+              <!-- Panneau Paramètres & Code Python -->
               <div class="lg:col-span-5 space-y-3 text-xs">
-                <div class="p-3.5 rounded-2xl space-y-2.5" style="background-color: var(--glass-strong); border: 1px solid var(--border);">
+                <div class="p-4 rounded-2xl space-y-3" style="background-color: var(--glass-strong); border: 1px solid var(--border);">
                   <div class="flex items-center justify-between font-mono font-semibold">
-                    <span>Plan $\mathcal{P}$ en direct</span>
-                    <span id="perc-epoch" style="color: var(--accent);">Époque : 0</span>
+                    <span>Paramètres du plan $\mathcal{P}$</span>
+                    <span id="perc-epoch" class="px-2 py-0.5 rounded-full text-[10.5px]" style="background-color: var(--accent-soft); color: var(--accent);">Époque : 0</span>
                   </div>
                   <div class="grid grid-cols-4 gap-1.5 font-mono text-center">
-                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">w₁</div><div id="perc-w1" class="font-bold text-xs">0.00</div></div>
-                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">w₂</div><div id="perc-w2" class="font-bold text-xs">0.00</div></div>
-                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">w₃</div><div id="perc-w3" class="font-bold text-xs">0.00</div></div>
-                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">b</div><div id="perc-b" class="font-bold text-xs">0.00</div></div>
+                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">w₁</div><div id="perc-w1" class="font-bold text-xs mt-0.5">0.00</div></div>
+                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">w₂</div><div id="perc-w2" class="font-bold text-xs mt-0.5">0.00</div></div>
+                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">w₃</div><div id="perc-w3" class="font-bold text-xs mt-0.5">0.00</div></div>
+                    <div class="p-2 rounded-xl" style="background-color: var(--glass-subtle); border: 1px solid var(--border);"><div class="text-[10px] t-muted">b</div><div id="perc-b" class="font-bold text-xs mt-0.5">0.00</div></div>
                   </div>
-                  <div id="perc-test-result" class="p-2.5 rounded-xl font-mono text-[11px]" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
-                    Lancez l'entraînement pour orienter le plan 3D.
+                  <div id="perc-test-result" class="p-3 rounded-xl font-mono text-[11px] leading-relaxed" style="background-color: var(--glass-subtle); border: 1px solid var(--border);">
+                    Cliquez sur « 100 époques » pour orienter le plan 3D.
                   </div>
                 </div>
 
-                <div class="rounded-2xl p-3.5" style="background-color: var(--code-bg); color: var(--code-text); border: 1px solid var(--border);">
+                <div class="rounded-2xl p-3.5" style="background-color: var(--code-bg); color: var(--code-text); border: 1px solid var(--border-strong);">
                   <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
                     <span class="font-mono text-[11px] opacity-65">perceptron_3d.py</span>
                     <button onclick="copyPythonCode()" class="px-2.5 py-0.5 text-[10.5px] font-mono rounded-full bg-white/10 hover:bg-white/20 cursor-pointer">Copier</button>
@@ -1170,7 +1190,7 @@ for epoque in range(100):
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- SCRIPTS JAVASCRIPT (PERCEPTRON 3D + 5 LABOS + CHRONO + TTS + THÈME)   -->
+  <!-- SCRIPTS JAVASCRIPT (PERCEPTRON 3D PRO + 5 LABOS + CHRONO + TTS)       -->
   <!-- ===================================================================== -->
   <script>
     const rootEl = document.documentElement;
@@ -1178,6 +1198,10 @@ for epoque in range(100):
     function isNight() { return rootEl.getAttribute("data-theme") === "night"; }
 
     document.addEventListener("DOMContentLoaded", () => {
+      let saved = null;
+      try { saved = localStorage.getItem("yorigins_theme"); } catch (_) {}
+      if (saved === "night" || saved === "day") applyTheme(saved);
+
       if (window.renderMathInElement) {
         renderMathInElement(document.body, {
           delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
@@ -1198,14 +1222,16 @@ for epoque in range(100):
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") forceCloseBoardModal(); });
 
-    // Thème Jour / Nuit
-    function toggleTheme() {
-      const next = isNight() ? "day" : "night";
+    // Thème Jour / Nuit synchronisé avec le portfolio
+    function applyTheme(theme) {
+      const next = theme === "night" ? "night" : "day";
       rootEl.setAttribute("data-theme", next);
       document.getElementById("theme-icon").textContent = next === "day" ? "☀️" : "🌙";
       document.getElementById("theme-label").textContent = next === "day" ? "Jour" : "Nuit";
+      try { localStorage.setItem("yorigins_theme", next); } catch (_) {}
       drawPerceptron3D(); updatePharmaLab(); updatePosologyLab(); updateSigmoidLab(); drawGradientCanvas();
     }
+    function toggleTheme() { applyTheme(isNight() ? "day" : "night"); }
 
     // Onglets
     let activeTab = "sujet1";
@@ -1342,7 +1368,7 @@ for epoque in range(100):
     }
 
     // ===================================================================== //
-    // LABO 1 : PERCEPTRON 3D & PLAN SÉPARATEUR DANS L'ESPACE                //
+    // LABO 1 : PERCEPTRON 3D PRO (PLAN QUADRILLÉ + SPHÈRES + PROJECTIONS)   //
     // ===================================================================== //
     const molecules3D = [
       { x1:  1.3, x2:  1.2, x3:  0.8, label: 1 }, { x1:  0.9, x2:  1.6, x3:  0.3, label: 1 },
@@ -1354,7 +1380,8 @@ for epoque in range(100):
     ];
     let percW1 = 0, percW2 = 0, percW3 = 0, percB = 0, percEpochs = 0;
     let testPoint3D = { x1: 0.7, x2: 0.9, x3: 0.6 };
-    let rotY3D = 0.62, rotX3D = 0.42, isDrag3D = false, lastX3D = 0, lastY3D = 0;
+    let rotY3D = 0.68, rotX3D = 0.42, isDrag3D = false, lastX3D = 0, lastY3D = 0;
+    let autoRotate3D = false, autoRotRaf = null;
 
     function initPerceptronLab3D() {
       const c = document.getElementById("canvas-perceptron");
@@ -1363,8 +1390,8 @@ for epoque in range(100):
       window.addEventListener("mouseup", () => { isDrag3D = false; });
       window.addEventListener("mousemove", e => {
         if (!isDrag3D) return;
-        rotY3D += (e.clientX - lastX3D) * 0.01;
-        rotX3D = Math.max(-1.3, Math.min(1.3, rotX3D + (e.clientY - lastY3D) * 0.01));
+        rotY3D += (e.clientX - lastX3D) * 0.009;
+        rotX3D = Math.max(-1.25, Math.min(1.25, rotX3D + (e.clientY - lastY3D) * 0.009));
         lastX3D = e.clientX; lastY3D = e.clientY;
         drawPerceptron3D();
       });
@@ -1372,12 +1399,31 @@ for epoque in range(100):
       window.addEventListener("touchend", () => { isDrag3D = false; });
       c.addEventListener("touchmove", e => {
         if (!isDrag3D) return;
-        rotY3D += (e.touches[0].clientX - lastX3D) * 0.01;
-        rotX3D = Math.max(-1.3, Math.min(1.3, rotX3D + (e.touches[0].clientY - lastY3D) * 0.01));
+        rotY3D += (e.touches[0].clientX - lastX3D) * 0.009;
+        rotX3D = Math.max(-1.25, Math.min(1.25, rotX3D + (e.touches[0].clientY - lastY3D) * 0.009));
         lastX3D = e.touches[0].clientX; lastY3D = e.touches[0].clientY;
         drawPerceptron3D();
       }, { passive: true });
       perceptronReset();
+    }
+
+    function toggleAutoRotate3D() {
+      autoRotate3D = !autoRotate3D;
+      const btn = document.getElementById("btn-autorot-3d");
+      if (btn) {
+        btn.style.backgroundColor = autoRotate3D ? "var(--cyan)" : "var(--glass-subtle)";
+        btn.style.color = autoRotate3D ? "#ffffff" : "var(--text-primary)";
+      }
+      if (autoRotate3D) {
+        function spin() {
+          if (!autoRotate3D) return;
+          if (!isDrag3D) { rotY3D += 0.006; drawPerceptron3D(); }
+          autoRotRaf = requestAnimationFrame(spin);
+        }
+        autoRotRaf = requestAnimationFrame(spin);
+      } else if (autoRotRaf) {
+        cancelAnimationFrame(autoRotRaf);
+      }
     }
 
     function perceptronStep() {
@@ -1388,10 +1434,10 @@ for epoque in range(100):
       }
       percEpochs++; updatePerceptronUI(); drawPerceptron3D();
     }
-    function perceptronTrain100() { for (let i = 0; i < 100; i++) perceptronStep(); showToast("Perceptron 3D entraîné (100 époques)"); }
+    function perceptronTrain100() { for (let i = 0; i < 100; i++) perceptronStep(); showToast("Plan séparateur 3D convergé (100 époques)"); }
     function perceptronReset() { percW1 = percW2 = percW3 = percB = percEpochs = 0; updatePerceptronUI(); drawPerceptron3D(); }
     function randomizeTestPoint3D() {
-      const rnd = () => Number(((Math.random() * 3.0) - 1.5).toFixed(1));
+      const rnd = () => Number(((Math.random() * 2.8) - 1.4).toFixed(1));
       testPoint3D = { x1: rnd(), x2: rnd(), x3: rnd() };
       updatePerceptronUI(); drawPerceptron3D();
     }
@@ -1402,89 +1448,149 @@ for epoque in range(100):
       document.getElementById("perc-w2").textContent = percW2.toFixed(2);
       document.getElementById("perc-w3").textContent = percW3.toFixed(2);
       document.getElementById("perc-b").textContent = percB.toFixed(2);
+
+      const hud = document.getElementById("perc-eq-hud");
       const dot = percW1 * testPoint3D.x1 + percW2 * testPoint3D.x2 + percW3 * testPoint3D.x3 + percB;
       const box = document.getElementById("perc-test-result");
+
       if (percW1 === 0 && percW2 === 0 && percW3 === 0 && percB === 0) {
-        box.innerHTML = `M(${testPoint3D.x1}; ${testPoint3D.x2}; ${testPoint3D.x3}) — Lancez l'entraînement.`;
+        if (hud) hud.textContent = "Plan P : en attente d'entraînement";
+        box.innerHTML = `M(${testPoint3D.x1}; ${testPoint3D.x2}; ${testPoint3D.x3}) — Cliquez sur <strong>100 époques</strong>.`;
       } else {
-        box.innerHTML = `M(${testPoint3D.x1}; ${testPoint3D.x2}; ${testPoint3D.x3}) → <strong>${dot > 0 ? "+" : ""}${dot.toFixed(2)}</strong> : <strong style="color:${dot > 0 ? 'var(--accent)' : 'var(--rose)'}">${dot > 0 ? "ACTIVE" : "INACTIVE"}</strong>`;
+        const sgn = v => (v >= 0 ? `+ ${v.toFixed(2)}` : `- ${Math.abs(v).toFixed(2)}`);
+        if (hud) hud.textContent = `P : ${percW1.toFixed(2)}x₁ ${sgn(percW2)}x₂ ${sgn(percW3)}x₃ ${sgn(percB)} = 0`;
+        box.innerHTML = `M(${testPoint3D.x1}; ${testPoint3D.x2}; ${testPoint3D.x3}) → <strong>${dot > 0 ? "+" : ""}${dot.toFixed(2)}</strong> : <strong style="color:${dot > 0 ? '#10b981' : '#f43f5e'}">${dot > 0 ? "ACTIVE (y=1)" : "INACTIVE (y=0)"}</strong>`;
       }
     }
 
     function drawPerceptron3D() {
       const c = document.getElementById("canvas-perceptron"); if (!c) return;
-      const dpr = window.devicePixelRatio || 1, r = c.getBoundingClientRect(); if (!r.width) return;
-      const W = r.width, H = 340;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), r = c.getBoundingClientRect(); if (!r.width) return;
+      const W = r.width, H = 360;
       c.width = W * dpr; c.height = H * dpr;
       const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
+
+      const night = isNight();
+      const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.45, 20, W * 0.5, H * 0.5, W * 0.72);
+      if (night) { bgGrad.addColorStop(0, "#0b221b"); bgGrad.addColorStop(1, "#040d0a"); }
+      else { bgGrad.addColorStop(0, "#ffffff"); bgGrad.addColorStop(1, "#e7f1ec"); }
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
 
       function project(x, y, z) {
         const x1 = x * Math.cos(rotY3D) - z * Math.sin(rotY3D);
         const z1 = x * Math.sin(rotY3D) + z * Math.cos(rotY3D);
         const y2 = y * Math.cos(rotX3D) - z1 * Math.sin(rotX3D);
         const z2 = y * Math.sin(rotX3D) + z1 * Math.cos(rotX3D);
-        const fov = 340, scale = fov / (fov + z2 * 65 + 250);
-        return { sx: W * 0.5 + x1 * 82 * scale, sy: H * 0.5 - y2 * 82 * scale, depth: z2, scale };
+        const fov = 360, scale = fov / (fov + z2 * 62 + 255);
+        return { sx: W * 0.5 + x1 * 84 * scale, sy: H * 0.52 - y2 * 84 * scale, depth: z2, scale };
       }
 
-      function line3D(a, b, color, width = 1.1) {
+      function line3D(a, b, color, width = 1, dash = []) {
         const p1 = project(a.x, a.y, a.z), p2 = project(b.x, b.y, b.z);
-        ctx.strokeStyle = color; ctx.lineWidth = width;
+        ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash);
         ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+        ctx.restore();
       }
 
-      // Axes X, Y, Z
-      const axisCol = isNight() ? "rgba(235,247,242,0.22)" : "rgba(16,36,28,0.20)";
-      line3D({ x: -2.1, y: 0, z: 0 }, { x: 2.1, y: 0, z: 0 }, axisCol);
-      line3D({ x: 0, y: -2.1, z: 0 }, { x: 0, y: 2.1, z: 0 }, axisCol);
-      line3D({ x: 0, y: 0, z: -2.1 }, { x: 0, y: 0, z: 2.1 }, axisCol);
-      ctx.fillStyle = getVar("--text-muted"); ctx.font = "600 10px JetBrains Mono";
-      [["x₁", 2.25, 0, 0], ["x₂", 0, 2.25, 0], ["x₃", 0, 0, 2.25]].forEach(([lbl, x, y, z]) => {
-        const p = project(x, y, z); ctx.fillText(lbl, p.sx - 6, p.sy + 3);
+      // 1. Grille au sol (y = -1.9)
+      const floorCol = night ? "rgba(74, 222, 168, 0.12)" : "rgba(16, 110, 80, 0.12)";
+      for (let g = -2; g <= 2; g += 1) {
+        line3D({ x: g, y: -1.9, z: -2 }, { x: g, y: -1.9, z: 2 }, floorCol, 1);
+        line3D({ x: -2, y: -1.9, z: g }, { x: 2, y: -1.9, z: g }, floorCol, 1);
+      }
+
+      // 2. Axes X1, X2, X3
+      const axisCol = night ? "rgba(235, 247, 242, 0.34)" : "rgba(16, 36, 28, 0.32)";
+      line3D({ x: -2.0, y: 0, z: 0 }, { x: 2.0, y: 0, z: 0 }, axisCol, 1.2);
+      line3D({ x: 0, y: -1.9, z: 0 }, { x: 0, y: 2.0, z: 0 }, axisCol, 1.2);
+      line3D({ x: 0, y: 0, z: -2.0 }, { x: 0, y: 0, z: 2.0 }, axisCol, 1.2);
+
+      ctx.fillStyle = night ? "#a2c4b6" : "#345447";
+      ctx.font = "600 11px JetBrains Mono";
+      [["x₁ (Masse)", 2.15, 0, 0], ["x₂ (Charge)", 0, 2.15, 0], ["x₃ (Solub.)", 0, 0, 2.15]].forEach(([lbl, x, y, z]) => {
+        const p = project(x, y, z); ctx.fillText(lbl, p.sx - 16, p.sy + 4);
       });
 
-      // Plan séparateur 3D + vecteur normal n(w1, w2, w3)
+      // 3. Plan séparateur 3D quadrillé + flèche 3D du vecteur normal n
       const norm = Math.hypot(percW1, percW2, percW3);
       if (norm > 1e-4) {
         const nx = percW1 / norm, ny = percW2 / norm, nz = percW3 / norm;
         const k = -percB / (percW1 * percW1 + percW2 * percW2 + percW3 * percW3);
         const px = k * percW1, py = k * percW2, pz = k * percW3;
+
         let ux = Math.abs(nx) < 0.9 ? 1 : 0, uy = Math.abs(nx) < 0.9 ? 0 : 1, uz = 0;
         const dot = ux * nx + uy * ny + uz * nz;
         ux -= dot * nx; uy -= dot * ny; uz -= dot * nz;
         const uLen = Math.hypot(ux, uy, uz); ux /= uLen; uy /= uLen; uz /= uLen;
         const vx = ny * uz - nz * uy, vy = nz * ux - nx * uz, vz = nx * uy - ny * ux;
+
         const S = 1.85;
-        const corners = [
-          project(px + S * ( ux + vx), py + S * ( uy + vy), pz + S * ( uz + vz)),
-          project(px + S * (-ux + vx), py + S * (-uy + vy), pz + S * (-uz + vz)),
-          project(px + S * (-ux - vx), py + S * (-uy - vy), pz + S * (-uz - vz)),
-          project(px + S * ( ux - vx), py + S * ( uy - vy), pz + S * ( uz - vz))
-        ];
-        ctx.fillStyle = isNight() ? "rgba(56, 214, 245, 0.16)" : "rgba(14, 138, 168, 0.14)";
-        ctx.strokeStyle = getVar("--cyan"); ctx.lineWidth = 1.5;
+        const ptOnPlane = (a, b) => ({ x: px + a * ux + b * vx, y: py + a * uy + b * vy, z: pz + a * uz + b * vz });
+        const corners = [ptOnPlane(S, S), ptOnPlane(-S, S), ptOnPlane(-S, -S), ptOnPlane(S, -S)].map(pt => project(pt.x, pt.y, pt.z));
+
+        const pGrad = ctx.createLinearGradient(corners[0].sx, corners[0].sy, corners[2].sx, corners[2].sy);
+        if (night) { pGrad.addColorStop(0, "rgba(56, 214, 245, 0.30)"); pGrad.addColorStop(1, "rgba(74, 222, 168, 0.16)"); }
+        else { pGrad.addColorStop(0, "rgba(14, 165, 233, 0.28)"); pGrad.addColorStop(1, "rgba(20, 122, 86, 0.16)"); }
+        ctx.fillStyle = pGrad;
         ctx.beginPath(); ctx.moveTo(corners[0].sx, corners[0].sy);
         for (let i = 1; i < 4; i++) ctx.lineTo(corners[i].sx, corners[i].sy);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.closePath(); ctx.fill();
 
-        // Vecteur normal n
-        line3D({ x: px, y: py, z: pz }, { x: px + nx * 1.25, y: py + ny * 1.25, z: pz + nz * 1.25 }, getVar("--gold"), 2.4);
-        const tip = project(px + nx * 1.38, py + ny * 1.38, pz + nz * 1.38);
-        ctx.fillStyle = getVar("--gold"); ctx.font = "700 11px JetBrains Mono"; ctx.fillText("n", tip.sx + 3, tip.sy);
+        const gridPlaneCol = night ? "rgba(56, 214, 245, 0.35)" : "rgba(14, 138, 168, 0.32)";
+        for (let t = -S + S / 2; t < S; t += S / 2) {
+          line3D(ptOnPlane(t, -S), ptOnPlane(t, S), gridPlaneCol, 0.9);
+          line3D(ptOnPlane(-S, t), ptOnPlane(S, t), gridPlaneCol, 0.9);
+        }
+
+        ctx.strokeStyle = night ? "#38d6f5" : "#0284c7";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(corners[0].sx, corners[0].sy);
+        for (let i = 1; i < 4; i++) ctx.lineTo(corners[i].sx, corners[i].sy);
+        ctx.closePath(); ctx.stroke();
+
+        const baseP = project(px, py, pz);
+        const tipP = project(px + nx * 1.35, py + ny * 1.35, pz + nz * 1.35);
+        ctx.save();
+        ctx.strokeStyle = night ? "#fcd34d" : "#d97706";
+        ctx.fillStyle = night ? "#fcd34d" : "#d97706";
+        ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.moveTo(baseP.sx, baseP.sy); ctx.lineTo(tipP.sx, tipP.sy); ctx.stroke();
+        const ang = Math.atan2(tipP.sy - baseP.sy, tipP.sx - baseP.sx);
+        ctx.beginPath();
+        ctx.moveTo(tipP.sx, tipP.sy);
+        ctx.lineTo(tipP.sx - 9 * Math.cos(ang - 0.45), tipP.sy - 9 * Math.sin(ang - 0.45));
+        ctx.lineTo(tipP.sx - 9 * Math.cos(ang + 0.45), tipP.sy - 9 * Math.sin(ang + 0.45));
+        ctx.closePath(); ctx.fill();
+        ctx.font = "700 12px JetBrains Mono";
+        ctx.fillText("n", tipP.sx + 6, tipP.sy + 4);
+        ctx.restore();
       }
 
-      // Tri par profondeur (algorithme du peintre)
-      const pts = [
-        ...molecules3D.map(m => ({ ...project(m.x1, m.x2, m.x3), color: m.label === 1 ? getVar("--accent") : getVar("--rose"), r: 6.2, isTest: false })),
-        { ...project(testPoint3D.x1, testPoint3D.x2, testPoint3D.x3), color: getVar("--gold"), r: 7.8, isTest: true }
-      ].sort((a, b) => b.depth - a.depth);
+      // 4. Molécules 3D avec tiges de projection & sphères ombrées
+      const items = [
+        ...molecules3D.map(m => ({ x: m.x1, y: m.x2, z: m.x3, fill: m.label === 1 ? "#10b981" : "#f43f5e", hi: m.label === 1 ? "#a7f3d0" : "#fecdd3", r: 7.2, isTest: false })),
+        { x: testPoint3D.x1, y: testPoint3D.x2, z: testPoint3D.x3, fill: "#f59e0b", hi: "#fef3c7", r: 9.0, isTest: true }
+      ].map(it => ({ ...it, p: project(it.x, it.y, it.z), floor: project(it.x, -1.9, it.z) }))
+       .sort((a, b) => b.p.depth - a.p.depth);
 
-      for (const p of pts) {
-        ctx.beginPath(); ctx.arc(p.sx, p.sy, p.r * p.scale, 0, Math.PI * 2);
-        ctx.fillStyle = p.color; ctx.fill();
-        ctx.lineWidth = p.isTest ? 2 : 1.2;
-        ctx.strokeStyle = isNight() ? "#05100d" : "#ffffff";
+      for (const it of items) {
+        ctx.save();
+        ctx.strokeStyle = night ? "rgba(255,255,255,0.14)" : "rgba(16,36,28,0.14)";
+        ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(it.p.sx, it.p.sy); ctx.lineTo(it.floor.sx, it.floor.sy); ctx.stroke();
+        ctx.restore();
+
+        ctx.beginPath(); ctx.ellipse(it.floor.sx, it.floor.sy, 4 * it.floor.scale, 1.8 * it.floor.scale, 0, 0, Math.PI * 2);
+        ctx.fillStyle = night ? "rgba(0,0,0,0.45)" : "rgba(16,36,28,0.16)"; ctx.fill();
+
+        const rad = it.r * it.p.scale;
+        const sGrad = ctx.createRadialGradient(it.p.sx - rad * 0.32, it.p.sy - rad * 0.32, rad * 0.12, it.p.sx, it.p.sy, rad);
+        sGrad.addColorStop(0, it.hi); sGrad.addColorStop(0.55, it.fill); sGrad.addColorStop(1, it.fill);
+        ctx.beginPath(); ctx.arc(it.p.sx, it.p.sy, rad, 0, Math.PI * 2);
+        ctx.fillStyle = sGrad; ctx.fill();
+        ctx.lineWidth = it.isTest ? 2.2 : 1.2;
+        ctx.strokeStyle = it.isTest ? (night ? "#ffffff" : "#10241c") : (night ? "#040d0a" : "#ffffff");
         ctx.stroke();
       }
     }
